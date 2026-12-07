@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EBC AI Studio | 點數消耗紀錄與查詢系統</title>
+  <title>EBC AI Studio | 點數消耗紀錄與使用一覽</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -47,12 +47,12 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
-      background: rgba(8, 8, 10, 0.82);
+      background: rgba(8, 8, 10, 0.85);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1380px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -62,11 +62,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
       width: 36px;
@@ -101,16 +97,9 @@
       border: 1px solid rgba(210, 255, 0, 0.3);
     }
 
-    .brand-text p {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .brand-text p { font-size: 12px; color: var(--text-secondary); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .nav-tabs {
       display: flex;
@@ -124,10 +113,10 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 8px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -153,34 +142,18 @@
       align-items: center;
       gap: 6px;
     }
-    .btn-ghost:hover {
-      border-color: var(--border-hover);
-      color: var(--lime);
-    }
+    .btn-ghost:hover { border-color: var(--border-hover); color: var(--lime); }
 
-    /* Main Layout */
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 24px;
-    }
+    /* Container */
+    .container { max-width: 1380px; margin: 0 auto; padding: 28px 24px; }
 
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 1120px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-    }
+    .entry-wrapper { max-width: 680px; margin: 0 auto; }
 
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 24px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
@@ -191,6 +164,8 @@
       margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -210,13 +185,10 @@
     }
 
     /* Form Styles */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
     .form-group.full { grid-column: 1 / -1; }
 
     label {
@@ -236,11 +208,12 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
-      padding: 10px 12px;
+      padding: 11px 12px;
       font-size: 13px;
       font-family: inherit;
       transition: border-color 0.2s, box-shadow 0.2s;
       outline: none;
+      color-scheme: dark;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -248,21 +221,102 @@
       box-shadow: 0 0 0 3px var(--lime-dim);
     }
 
-    select option {
-      background: #16161b;
-      color: var(--text-primary);
-    }
+    select option { background: #16161b; color: var(--text-primary); }
+    textarea { resize: vertical; min-height: 72px; }
 
-    textarea { resize: vertical; min-height: 68px; }
+    /* Custom Date Picker */
+    .date-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .date-input-wrap input {
+      padding-right: 42px;
+      cursor: pointer;
+    }
+    .date-cal-btn {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid rgba(210, 255, 0, 0.25);
+      background: var(--lime-dim);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .date-cal-btn:hover { background: var(--lime); color: #08080a; }
+
+    .cal-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 280px;
+      background: #16161c;
+      border: 1px solid rgba(210, 255, 0, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      z-index: 80;
+      display: none;
+    }
+    .cal-popover.open { display: block; }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-head span { font-size: 13px; font-weight: 700; color: var(--lime); }
+    .cal-nav {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .cal-nav:hover { border-color: var(--lime); color: var(--lime); }
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-weekdays div {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+      font-weight: 600;
+    }
+    .cal-day {
+      height: 32px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cal-day:hover { background: rgba(255, 255, 255, 0.08); }
+    .cal-day.today { border: 1px solid rgba(210, 255, 0, 0.45); color: var(--lime); }
+    .cal-day.selected { background: var(--lime); color: #08080a; font-weight: 800; }
 
     .btn-primary {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
       background: var(--lime);
       color: #08080a;
       border: none;
       border-radius: var(--radius-md);
-      padding: 12px 18px;
+      padding: 13px 18px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -272,12 +326,8 @@
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 26px rgba(210, 255, 0, 0.4); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    /* Dashboard & Monthly Filter */
-    .dashboard-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    /* Dashboard */
+    .dashboard-stack { display: flex; flex-direction: column; gap: 20px; }
 
     .month-bar {
       display: flex;
@@ -287,12 +337,7 @@
       flex-wrap: wrap;
     }
 
-    .month-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .month-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .month-pill {
       padding: 7px 14px;
@@ -305,7 +350,6 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .month-pill:hover { border-color: var(--border-hover); color: var(--text-primary); }
     .month-pill.active {
       background: var(--lime);
@@ -319,114 +363,92 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
-
-    @media (max-width: 768px) {
-      .filter-row { grid-template-columns: 1fr 1fr; }
-    }
+    @media (max-width: 768px) { .filter-row { grid-template-columns: 1fr 1fr; } }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
-
-    @media (max-width: 768px) {
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
-    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
 
     .kpi-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 16px;
-      position: relative;
-      overflow: hidden;
     }
-
     .kpi-card.highlight {
       border-color: rgba(210, 255, 0, 0.35);
       background: linear-gradient(145deg, rgba(210, 255, 0, 0.08), var(--bg-elevated));
     }
-
-    .kpi-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
+    .kpi-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; margin-bottom: 6px; }
     .kpi-value {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
     .kpi-card.highlight .kpi-value { color: var(--lime); }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Charts Grid */
+    /* Analytics Grid: Unit Ranking + Project Summary */
     .analytics-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
     }
+    @media (max-width: 980px) { .analytics-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 900px) {
-      .analytics-grid { grid-template-columns: 1fr; }
-    }
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .bar-list {
+    .bar-item {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
     }
+    .bar-item:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--border-hover); }
+    .bar-item.active-filter { background: var(--lime-dim); border-color: var(--lime); }
 
-    .bar-item { display: flex; flex-direction: column; gap: 5px; }
-
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .bar-meta span:last-child { color: var(--lime); font-variant-numeric: tabular-nums; }
+    .bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; gap: 8px; }
+    .bar-meta-right { color: var(--lime); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
 
     .bar-track {
-      height: 8px;
+      height: 7px;
       background: rgba(255, 255, 255, 0.06);
       border-radius: 999px;
       overflow: hidden;
     }
-
     .bar-fill {
       height: 100%;
       background: linear-gradient(90deg, #9ec400, var(--lime));
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
-    /* Table */
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
+      max-height: 460px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      text-align: left;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
 
     th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
       background: var(--bg-elevated);
       color: var(--text-secondary);
       font-weight: 700;
@@ -436,13 +458,15 @@
     }
 
     td {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       color: var(--text-primary);
       vertical-align: middle;
     }
 
-    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+    tr.clickable-row { cursor: pointer; transition: background 0.15s; }
+    tr:hover td { background: rgba(255, 255, 255, 0.035); }
+    tr.active-row td { background: var(--lime-dim); }
 
     .badge {
       display: inline-block;
@@ -450,25 +474,45 @@
       border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-primary);
       white-space: nowrap;
     }
-
     .badge-lime {
       background: var(--lime-dim);
       color: var(--lime);
       border: 1px solid rgba(210, 255, 0, 0.25);
     }
-
     .credits-cell {
       font-weight: 800;
       color: var(--lime);
       font-variant-numeric: tabular-nums;
       text-align: right;
+      white-space: nowrap;
     }
 
-    /* Modal for Dropdown Management */
+    /* Active filter chip */
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lime-dim);
+      color: var(--lime);
+      border: 1px solid rgba(210, 255, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .filter-chip button {
+      background: none;
+      border: none;
+      color: var(--lime);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -480,9 +524,7 @@
       justify-content: center;
       padding: 20px;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
       width: 100%;
       max-width: 560px;
@@ -514,12 +556,7 @@
     .toast.show { transform: translateY(0); opacity: 1; }
 
     .hidden { display: none !important; }
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 13px; }
   </style>
 </head>
 <body>
@@ -530,15 +567,14 @@
         <div class="brand-badge">AI</div>
         <div class="brand-text">
           <h1>EBC AI STUDIO <span class="brand-tag">點數消耗管理</span></h1>
-          <p>整合登記與分月查詢儀表板 · 即時同步 Google 試算表</p>
+          <p>AI 影像製作點數登記與使用紀錄一覽表</p>
         </div>
       </div>
 
       <div class="nav-actions">
         <div class="nav-tabs">
-          <button class="nav-tab active" data-view="split" onclick="switchView('split', this)">整合檢視</button>
-          <button class="nav-tab" data-view="entry" onclick="switchView('entry', this)">僅填寫表單</button>
-          <button class="nav-tab" data-view="query" onclick="switchView('query', this)">僅月份查詢</button>
+          <button class="nav-tab active" data-view="entry" onclick="switchView('entry', this)">填寫表單</button>
+          <button class="nav-tab" data-view="records" onclick="switchView('records', this)">使用紀錄一覽表</button>
         </div>
         <button class="btn-ghost" onclick="openOptionsModal()">⚙ 管理下拉清單</button>
         <button class="btn-ghost" onclick="loadData()">↻ 重新整理</button>
@@ -547,10 +583,10 @@
   </header>
 
   <main class="container">
-    <div id="workspaceGrid" class="workspace-grid">
 
-      <!-- 左側：輸入介面 -->
-      <section id="entryPanel" class="card">
+    <!-- 頁面 1：填寫表單 -->
+    <section id="entryPanel" class="entry-wrapper">
+      <div class="card">
         <div class="card-header">
           <div class="card-title"><span class="dot-lime"></span> 新增點數消耗紀錄</div>
           <span style="font-size:11px;color:var(--text-muted);">* 為必填欄位</span>
@@ -558,9 +594,23 @@
 
         <form id="creditForm" onsubmit="handleSubmit(event)">
           <div class="form-grid">
-            <div class="form-group">
-              <label>日期 <span class="req">*</span></label>
-              <input type="date" id="f_date" required />
+            <div class="form-group" id="dateGroup">
+              <label>日期（可點選月曆） <span class="req">*</span></label>
+              <div class="date-input-wrap">
+                <input type="text" id="f_date" readonly required placeholder="YYYY-MM-DD" onclick="toggleCalendar(event)" />
+                <button type="button" class="date-cal-btn" onclick="toggleCalendar(event)" title="開啟月曆選擇">📅</button>
+              </div>
+              <div id="calPopover" class="cal-popover">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" onclick="shiftCalMonth(-1)">‹</button>
+                  <span id="calTitle"></span>
+                  <button type="button" class="cal-nav" onclick="shiftCalMonth(1)">›</button>
+                </div>
+                <div class="cal-weekdays">
+                  <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+                </div>
+                <div id="calDays" class="cal-days"></div>
+              </div>
             </div>
 
             <div class="form-group">
@@ -569,7 +619,7 @@
             </div>
 
             <div class="form-group">
-              <label>需求單位 <span class="req">*</span></label>
+              <label>發單 / 需求單位 <span class="req">*</span></label>
               <select id="f_unit" required></select>
             </div>
 
@@ -580,7 +630,7 @@
 
             <div class="form-group full">
               <label>專案名稱 <span class="req">*</span></label>
-              <input type="text" id="f_project" placeholder="請填寫正式案名或派工單號" required />
+              <input type="text" id="f_project" placeholder="請填寫正式案名或派工單號（同專案名稱將自動彙總統計）" required />
             </div>
 
             <div class="form-group">
@@ -623,100 +673,130 @@
             </div>
           </div>
         </form>
-      </section>
+      </div>
+    </section>
 
-      <!-- 右側：分月份查詢介面 -->
-      <section id="queryPanel" class="dashboard-stack">
+    <!-- 頁面 2：使用紀錄一覽表 -->
+    <section id="recordsPanel" class="dashboard-stack hidden">
 
-        <!-- 月份選擇與篩選 -->
-        <div class="card">
-          <div class="month-bar" style="margin-bottom: 14px;">
-            <div class="card-title"><span class="dot-lime"></span> 分月份查詢與統計</div>
-            <div id="monthPills" class="month-pills"></div>
-          </div>
-
-          <div class="filter-row">
-            <select id="q_unit" onchange="renderDashboard()">
-              <option value="">所有需求單位</option>
-            </select>
-            <select id="q_platform" onchange="renderDashboard()">
-              <option value="">所有使用平台</option>
-            </select>
-            <select id="q_account" onchange="renderDashboard()">
-              <option value="">所有使用帳號</option>
-            </select>
-            <input type="text" id="q_search" placeholder="搜尋專案名稱、模型或填表人..." oninput="renderDashboard()" />
-          </div>
+      <!-- 月份與條件篩選 -->
+      <div class="card">
+        <div class="month-bar" style="margin-bottom: 14px;">
+          <div class="card-title"><span class="dot-lime"></span> 使用紀錄一覽表 · 分月查詢與統計</div>
+          <div id="monthPills" class="month-pills"></div>
         </div>
 
-        <!-- KPI 總覽 -->
-        <div class="kpi-grid">
-          <div class="kpi-card highlight">
-            <div class="kpi-label">篩選區間總消耗點數</div>
-            <div class="kpi-value" id="kpi_total">0</div>
-            <div class="kpi-sub" id="kpi_month_label">載入中...</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">紀錄筆數</div>
-            <div class="kpi-value" id="kpi_count">0</div>
-            <div class="kpi-sub">筆有效消耗登記</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">正式製作 / 商案點數</div>
-            <div class="kpi-value" id="kpi_prod">0</div>
-            <div class="kpi-sub">正式產出佔比 <span id="kpi_prod_pct">0%</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">內部測試 / 試錯點數</div>
-            <div class="kpi-value" id="kpi_test">0</div>
-            <div class="kpi-sub">測試佔比 <span id="kpi_test_pct">0%</span></div>
-          </div>
+        <div class="filter-row">
+          <select id="q_unit" onchange="clearProjectFocus(); renderDashboard()">
+            <option value="">所有發單單位</option>
+          </select>
+          <select id="q_platform" onchange="renderDashboard()">
+            <option value="">所有使用平台</option>
+          </select>
+          <select id="q_account" onchange="renderDashboard()">
+            <option value="">所有使用帳號</option>
+          </select>
+          <input type="text" id="q_search" placeholder="搜尋專案名稱、模型或填表人..." oninput="renderDashboard()" />
         </div>
+      </div>
 
-        <!-- 單位與專案排行圖表 -->
-        <div class="analytics-grid">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">各單位點數消耗排行</div>
-            </div>
-            <div id="unitBars" class="bar-list"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">專案點數消耗 Top 8</div>
-            </div>
-            <div id="projectBars" class="bar-list"></div>
-          </div>
+      <!-- KPI 重點指標（一眼看出誰花最多、哪案花最多） -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">本期總消耗點數</div>
+          <div class="kpi-value" id="kpi_total">0</div>
+          <div class="kpi-sub" id="kpi_month_label">載入中...</div>
         </div>
+        <div class="kpi-card">
+          <div class="kpi-label">消耗最多發單單位</div>
+          <div class="kpi-value" id="kpi_top_unit">—</div>
+          <div class="kpi-sub" id="kpi_top_unit_sub">尚無資料</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">消耗最多專案</div>
+          <div class="kpi-value" id="kpi_top_project">—</div>
+          <div class="kpi-sub" id="kpi_top_project_sub">尚無資料</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">正式製作 vs 內部測試</div>
+          <div class="kpi-value" id="kpi_prod_ratio">0%</div>
+          <div class="kpi-sub" id="kpi_prod_sub">正式 0 點 / 測試 0 點</div>
+        </div>
+      </div>
 
-        <!-- 帳號與平台分佈 + 明細表 -->
+      <!-- 左：發單單位排行 | 右：專案消耗彙總表 -->
+      <div class="analytics-grid">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">消耗明細紀錄</div>
-            <span id="tableCountBadge" class="badge badge-lime">0 筆</span>
+            <div class="card-title">發單單位消耗排行</div>
+            <span style="font-size:11px;color:var(--text-muted);">點擊單位可快速篩選</span>
           </div>
-          <div class="table-wrap">
+          <div id="unitBars" class="bar-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">各專案累計消耗彙總</div>
+            <span style="font-size:11px;color:var(--text-muted);">點擊專案可查看下方明細</span>
+          </div>
+          <div class="table-wrap" style="max-height: 360px;">
             <table>
               <thead>
                 <tr>
-                  <th>日期</th>
-                  <th>單位</th>
                   <th>專案名稱</th>
-                  <th>平台 / 模型</th>
-                  <th>帳號</th>
-                  <th>用途</th>
-                  <th>填表人</th>
-                  <th style="text-align:right;">點數</th>
+                  <th>發單單位</th>
+                  <th>筆數</th>
+                  <th style="text-align:right;">累計點數</th>
                 </tr>
               </thead>
-              <tbody id="recordsBody"></tbody>
+              <tbody id="projectSummaryBody"></tbody>
             </table>
           </div>
         </div>
+      </div>
 
-      </section>
-    </div>
+      <!-- 完整流水明細表 -->
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="card-title">使用紀錄明細</div>
+            <span id="tableCountBadge" class="badge badge-lime">0 筆</span>
+            <span id="projectFocusChip" class="filter-chip hidden">
+              專案：<strong id="projectFocusName"></strong>
+              <button onclick="clearProjectFocus(); renderDashboard();" title="清除專案篩選">✕</button>
+            </span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="q_sort" onchange="renderDashboard()" style="width:auto;padding:6px 10px;font-size:12px;">
+              <option value="date_desc">日期：新 → 舊</option>
+              <option value="credits_desc">點數：高 → 低</option>
+              <option value="date_asc">日期：舊 → 新</option>
+            </select>
+            <button class="btn-ghost" onclick="exportCsv()" style="padding:6px 12px;font-size:12px;">⬇ 匯出 CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>發單單位</th>
+                <th>專案名稱</th>
+                <th>平台 / 模型</th>
+                <th>帳號</th>
+                <th>用途 / 生成類型</th>
+                <th>填表人</th>
+                <th>產出 / 備註</th>
+                <th style="text-align:right;">點數</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
   </main>
 
   <!-- 下拉清單管理 Modal -->
@@ -744,16 +824,88 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // Google Apps Script API 網址（GitHub Pages 模式下會透過 fetch 呼叫此網址）
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz3H24z1YRVyWLkqXKXjrkWhw59M-yDE3j3LtZplxS43eZJA_DOMGaV2ZqTnZlHzC7Qag/exec';
     const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
 
     let allRecords = [];
     let allOptions = {};
     let selectedMonth = '';
+    let focusedProject = '';
+    let currentDetailRows = [];
 
-    // 初始化今天日期
-    document.getElementById('f_date').value = new Date().toISOString().slice(0, 10);
+    // ===== 自訂深色月曆選擇器 =====
+    const todayStr = new Date().toISOString().slice(0, 10);
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    document.getElementById('f_date').value = todayStr;
+
+    function toggleCalendar(e) {
+      e.stopPropagation();
+      const pop = document.getElementById('calPopover');
+      const curVal = document.getElementById('f_date').value;
+      if (curVal && /^\d{4}-\d{2}-\d{2}$/.test(curVal)) {
+        const [y, m] = curVal.split('-').map(Number);
+        calYear = y;
+        calMonth = m - 1;
+      }
+      renderCalendar();
+      pop.classList.toggle('open');
+    }
+
+    function shiftCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calTitle').textContent = `${calYear} 年 ${calMonth + 1} 月`;
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const selected = document.getElementById('f_date').value;
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(calMonth + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const dateStr = `${calYear}-${mm}-${dd}`;
+        const cls = ['cal-day'];
+        if (dateStr === todayStr) cls.push('today');
+        if (dateStr === selected) cls.push('selected');
+        html += `<button type="button" class="${cls.join(' ')}" onclick="selectCalDate('${dateStr}')">${d}</button>`;
+      }
+      document.getElementById('calDays').innerHTML = html;
+    }
+
+    function selectCalDate(dateStr) {
+      document.getElementById('f_date').value = dateStr;
+      document.getElementById('calPopover').classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const grp = document.getElementById('dateGroup');
+      if (grp && !grp.contains(e.target)) {
+        document.getElementById('calPopover').classList.remove('open');
+      }
+    });
+
+    // ===== 頁面切換 =====
+    function switchView(view, btn) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const entry = document.getElementById('entryPanel');
+      const records = document.getElementById('recordsPanel');
+      if (view === 'entry') {
+        entry.classList.remove('hidden');
+        records.classList.add('hidden');
+      } else {
+        entry.classList.add('hidden');
+        records.classList.remove('hidden');
+        renderDashboard();
+      }
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -762,29 +914,7 @@
       setTimeout(() => el.classList.remove('show'), 3200);
     }
 
-    function switchView(view, btn) {
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const grid = document.getElementById('workspaceGrid');
-      const entry = document.getElementById('entryPanel');
-      const query = document.getElementById('queryPanel');
-
-      if (view === 'split') {
-        grid.style.gridTemplateColumns = '';
-        entry.classList.remove('hidden');
-        query.classList.remove('hidden');
-      } else if (view === 'entry') {
-        grid.style.gridTemplateColumns = 'minmax(320px, 640px)';
-        grid.style.justifyContent = 'center';
-        entry.classList.remove('hidden');
-        query.classList.add('hidden');
-      } else {
-        grid.style.gridTemplateColumns = '1fr';
-        entry.classList.add('hidden');
-        query.classList.remove('hidden');
-      }
-    }
-
+    // ===== API 讀寫 =====
     async function apiGetData() {
       if (isGAS) {
         return new Promise((resolve, reject) => {
@@ -850,9 +980,8 @@
         if (cur && (allOptions[key] || []).includes(cur)) sel.value = cur;
       });
 
-      // 查詢篩選器
       const filterMap = {
-        'q_unit': ['所有需求單位', '需求單位'],
+        'q_unit': ['所有發單單位', '需求單位'],
         'q_platform': ['所有使用平台', '使用平台'],
         'q_account': ['所有使用帳號', '使用帳號']
       };
@@ -886,24 +1015,50 @@
         const btn = document.createElement('button');
         btn.className = 'month-pill' + (selectedMonth === m ? ' active' : '');
         btn.textContent = m;
-        btn.onclick = () => { selectedMonth = m; buildMonthPills(); renderDashboard(); };
+        btn.onclick = () => { selectedMonth = m; clearProjectFocus(); buildMonthPills(); renderDashboard(); };
         container.appendChild(btn);
       });
 
       const allBtn = document.createElement('button');
       allBtn.className = 'month-pill' + (selectedMonth === 'ALL' ? ' active' : '');
       allBtn.textContent = '全部月份';
-      allBtn.onclick = () => { selectedMonth = 'ALL'; buildMonthPills(); renderDashboard(); };
+      allBtn.onclick = () => { selectedMonth = 'ALL'; clearProjectFocus(); buildMonthPills(); renderDashboard(); };
       container.appendChild(allBtn);
     }
 
+    function clearProjectFocus() {
+      focusedProject = '';
+      document.getElementById('projectFocusChip').classList.add('hidden');
+    }
+
+    function toggleUnitFilter(unitName) {
+      const sel = document.getElementById('q_unit');
+      sel.value = (sel.value === unitName) ? '' : unitName;
+      clearProjectFocus();
+      renderDashboard();
+    }
+
+    function toggleProjectFocus(projName) {
+      if (focusedProject === projName) {
+        clearProjectFocus();
+      } else {
+        focusedProject = projName;
+        document.getElementById('projectFocusName').textContent = projName;
+        document.getElementById('projectFocusChip').classList.remove('hidden');
+      }
+      renderDashboard();
+    }
+
+    // ===== 渲染使用紀錄一覽表 =====
     function renderDashboard() {
       const unitFilter = document.getElementById('q_unit').value;
       const platFilter = document.getElementById('q_platform').value;
       const accFilter = document.getElementById('q_account').value;
       const kw = document.getElementById('q_search').value.trim().toLowerCase();
+      const sortMode = document.getElementById('q_sort').value;
 
-      const filtered = allRecords.filter(r => {
+      // 基礎區間篩選（供排行與專案彙總用）
+      const baseFiltered = allRecords.filter(r => {
         if (selectedMonth !== 'ALL' && r.month !== selectedMonth) return false;
         if (unitFilter && r.unit !== unitFilter) return false;
         if (platFilter && r.platform !== platFilter) return false;
@@ -915,59 +1070,115 @@
         return true;
       });
 
-      // KPIs
+      // 統計 KPI、發單單位排行、專案彙總
       let total = 0, prod = 0, test = 0;
       const byUnit = {};
       const byProject = {};
 
-      filtered.forEach(r => {
+      baseFiltered.forEach(r => {
         total += r.credits;
         if (r.purpose.includes('正式') || r.purpose.includes('商案')) prod += r.credits;
         if (r.purpose.includes('測試')) test += r.credits;
-        byUnit[r.unit || '未分類'] = (byUnit[r.unit || '未分類'] || 0) + r.credits;
-        byProject[r.project || '未命名專案'] = (byProject[r.project || '未命名專案'] || 0) + r.credits;
+
+        const u = r.unit || '未分類';
+        byUnit[u] = (byUnit[u] || 0) + r.credits;
+
+        const p = r.project || '未命名專案';
+        if (!byProject[p]) byProject[p] = { name: p, unit: u, count: 0, credits: 0 };
+        byProject[p].count += 1;
+        byProject[p].credits += r.credits;
       });
 
+      const sortedUnits = Object.entries(byUnit).sort((a, b) => b[1] - a[1]);
+      const sortedProjects = Object.values(byProject).sort((a, b) => b.credits - a.credits);
+
+      // KPI 卡片
       document.getElementById('kpi_total').textContent = total.toLocaleString();
-      document.getElementById('kpi_month_label').textContent = selectedMonth === 'ALL' ? '累計全部月份' : `${selectedMonth} 月份統計`;
-      document.getElementById('kpi_count').textContent = filtered.length.toLocaleString();
-      document.getElementById('kpi_prod').textContent = prod.toLocaleString();
-      document.getElementById('kpi_prod_pct').textContent = total ? Math.round((prod / total) * 100) + '%' : '0%';
-      document.getElementById('kpi_test').textContent = test.toLocaleString();
-      document.getElementById('kpi_test_pct').textContent = total ? Math.round((test / total) * 100) + '%' : '0%';
+      document.getElementById('kpi_month_label').textContent =
+        `${selectedMonth === 'ALL' ? '全部月份' : selectedMonth} · 共 ${baseFiltered.length} 筆`;
 
-      renderBars('unitBars', byUnit, 10);
-      renderBars('projectBars', byProject, 8);
-      renderTable(filtered);
-    }
-
-    function renderBars(elId, mapObj, limit) {
-      const container = document.getElementById(elId);
-      const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]).slice(0, limit);
-      if (entries.length === 0) {
-        container.innerHTML = '<div class="empty-state">本月尚無符合條件的紀錄</div>';
-        return;
+      if (sortedUnits.length > 0) {
+        const [topU, topUCred] = sortedUnits[0];
+        const pct = total ? Math.round((topUCred / total) * 100) : 0;
+        document.getElementById('kpi_top_unit').textContent = topU;
+        document.getElementById('kpi_top_unit_sub').textContent = `${topUCred.toLocaleString()} 點（佔 ${pct}%）`;
+      } else {
+        document.getElementById('kpi_top_unit').textContent = '—';
+        document.getElementById('kpi_top_unit_sub').textContent = '尚無資料';
       }
-      const maxVal = entries[0][1] || 1;
-      container.innerHTML = entries.map(([name, val]) => {
-        const pct = Math.max(4, Math.round((val / maxVal) * 100));
-        return `
-          <div class="bar-item">
-            <div class="bar-meta">
-              <span>${escapeHtml(name)}</span>
-              <span>${val.toLocaleString()} 點</span>
+
+      if (sortedProjects.length > 0) {
+        const topP = sortedProjects[0];
+        document.getElementById('kpi_top_project').textContent = topP.name;
+        document.getElementById('kpi_top_project_sub').textContent = `${topP.credits.toLocaleString()} 點（${topP.unit} · ${topP.count} 筆）`;
+      } else {
+        document.getElementById('kpi_top_project').textContent = '—';
+        document.getElementById('kpi_top_project_sub').textContent = '尚無資料';
+      }
+
+      const prodPct = total ? Math.round((prod / total) * 100) : 0;
+      document.getElementById('kpi_prod_ratio').textContent = `${prodPct}%`;
+      document.getElementById('kpi_prod_sub').textContent = `正式 ${prod.toLocaleString()} 點 / 測試 ${test.toLocaleString()} 點`;
+
+      // 發單單位排行條
+      const unitContainer = document.getElementById('unitBars');
+      if (sortedUnits.length === 0) {
+        unitContainer.innerHTML = '<div class="empty-state">本月尚無符合條件的紀錄</div>';
+      } else {
+        const maxU = sortedUnits[0][1] || 1;
+        unitContainer.innerHTML = sortedUnits.map(([name, val]) => {
+          const barW = Math.max(4, Math.round((val / maxU) * 100));
+          const share = total ? Math.round((val / total) * 100) : 0;
+          const isAct = unitFilter === name ? 'active-filter' : '';
+          return `
+            <div class="bar-item ${isAct}" onclick="toggleUnitFilter('${escapeAttr(name)}')">
+              <div class="bar-meta">
+                <span>${escapeHtml(name)}</span>
+                <span class="bar-meta-right">${val.toLocaleString()} 點 (${share}%)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${barW}%"></div></div>
             </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
+
+      // 各專案累計彙總表
+      const projBody = document.getElementById('projectSummaryBody');
+      if (sortedProjects.length === 0) {
+        projBody.innerHTML = '<tr><td colspan="4" class="empty-state">本月尚無專案紀錄</td></tr>';
+      } else {
+        projBody.innerHTML = sortedProjects.map(p => `
+          <tr class="clickable-row ${focusedProject === p.name ? 'active-row' : ''}" onclick="toggleProjectFocus('${escapeAttr(p.name)}')">
+            <td style="font-weight:700;">${escapeHtml(p.name)}</td>
+            <td><span class="badge">${escapeHtml(p.unit)}</span></td>
+            <td style="color:var(--text-secondary);">${p.count}</td>
+            <td class="credits-cell">${p.credits.toLocaleString()}</td>
+          </tr>
+        `).join('');
+      }
+
+      // 明細表（若點擊特定專案則再過濾）
+      let detailRows = focusedProject
+        ? baseFiltered.filter(r => (r.project || '未命名專案') === focusedProject)
+        : [...baseFiltered];
+
+      if (sortMode === 'credits_desc') {
+        detailRows.sort((a, b) => b.credits - a.credits);
+      } else if (sortMode === 'date_asc') {
+        detailRows.sort((a, b) => (a.date + a.timestamp).localeCompare(b.date + b.timestamp));
+      } else {
+        detailRows.sort((a, b) => (b.date + b.timestamp).localeCompare(a.date + a.timestamp));
+      }
+
+      currentDetailRows = detailRows;
+      renderTable(detailRows);
     }
 
     function renderTable(rows) {
       document.getElementById('tableCountBadge').textContent = `${rows.length} 筆`;
       const tbody = document.getElementById('recordsBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">目前沒有符合篩選條件的紀錄</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="empty-state">目前沒有符合篩選條件的紀錄</td></tr>';
         return;
       }
       tbody.innerHTML = rows.map(r => `
@@ -980,11 +1191,38 @@
             <div style="font-size:11px;color:var(--text-secondary);">${escapeHtml(r.model)}</div>
           </td>
           <td><span class="badge badge-lime">${escapeHtml(r.account)}</span></td>
-          <td style="color:var(--text-secondary);">${escapeHtml(r.purpose)}</td>
+          <td>
+            <div style="font-size:12px;">${escapeHtml(r.purpose)}</div>
+            <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.genType)}</div>
+          </td>
           <td>${escapeHtml(r.user)}</td>
+          <td style="max-width:180px;color:var(--text-secondary);font-size:11px;">
+            ${escapeHtml([r.outputCount, r.note].filter(Boolean).join(' · ') || '—')}
+          </td>
           <td class="credits-cell">${r.credits.toLocaleString()}</td>
         </tr>
       `).join('');
+    }
+
+    function exportCsv() {
+      if (currentDetailRows.length === 0) {
+        showToast('目前沒有可匯出的資料');
+        return;
+      }
+      const headers = ['日期', '發單單位', '專案名稱', '使用平台', '使用模型', '使用帳號', '用途分類', '生成類型', '填表人', '產出數量', '備註', '消耗點數'];
+      const lines = [headers.join(',')];
+      currentDetailRows.forEach(r => {
+        const vals = [r.date, r.unit, r.project, r.platform, r.model, r.account, r.purpose, r.genType, r.user, r.outputCount, r.note, r.credits]
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`);
+        lines.push(vals.join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `EBC_AI_Credits_${selectedMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     async function handleSubmit(e) {
@@ -1019,7 +1257,7 @@
         document.getElementById('f_credits').value = '';
         document.getElementById('f_outputCount').value = '';
         document.getElementById('f_note').value = '';
-        showToast('✓ 已成功登記並更新查詢報表！');
+        showToast('✓ 已成功登記！可切換至「使用紀錄一覽表」查看');
       } catch (err) {
         showToast('送出失敗：' + err.message);
       } finally {
@@ -1042,9 +1280,7 @@
       document.getElementById('optionsModal').classList.add('open');
     }
 
-    function closeOptionsModal() {
-      document.getElementById('optionsModal').classList.remove('open');
-    }
+    function closeOptionsModal() { document.getElementById('optionsModal').classList.remove('open'); }
 
     function loadCategoryIntoEditor() {
       const cat = document.getElementById('opt_category').value;
@@ -1076,6 +1312,9 @@
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       })[m]);
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'");
     }
 
     loadData();
