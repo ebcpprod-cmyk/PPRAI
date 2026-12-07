@@ -41,6 +41,30 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Login Screen */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
     /* Top Navigation */
     .topbar {
       position: sticky;
@@ -144,9 +168,21 @@
     }
     .btn-ghost:hover { border-color: var(--border-hover); color: var(--lime); }
 
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .user-pill strong { color: var(--lime); }
+
     /* Container */
     .container { max-width: 1380px; margin: 0 auto; padding: 28px 24px; }
-
     .entry-wrapper { max-width: 680px; margin: 0 auto; }
 
     .card {
@@ -225,15 +261,8 @@
     textarea { resize: vertical; min-height: 72px; }
 
     /* Custom Date Picker */
-    .date-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .date-input-wrap input {
-      padding-right: 42px;
-      cursor: pointer;
-    }
+    .date-input-wrap { position: relative; display: flex; align-items: center; }
+    .date-input-wrap input { padding-right: 42px; cursor: pointer; }
     .date-cal-btn {
       position: absolute;
       right: 6px;
@@ -265,12 +294,7 @@
       display: none;
     }
     .cal-popover.open { display: block; }
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .cal-head span { font-size: 13px; font-weight: 700; color: var(--lime); }
     .cal-nav {
       background: var(--bg-elevated);
@@ -283,18 +307,8 @@
       font-weight: 700;
     }
     .cal-nav:hover { border-color: var(--lime); color: var(--lime); }
-    .cal-weekdays, .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      text-align: center;
-    }
-    .cal-weekdays div {
-      font-size: 11px;
-      color: var(--text-muted);
-      padding-bottom: 4px;
-      font-weight: 600;
-    }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-weekdays div { font-size: 11px; color: var(--text-muted); padding-bottom: 4px; font-weight: 600; }
     .cal-day {
       height: 32px;
       border-radius: 6px;
@@ -328,15 +342,7 @@
 
     /* Dashboard */
     .dashboard-stack { display: flex; flex-direction: column; gap: 20px; }
-
-    .month-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    .month-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .month-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .month-pill {
@@ -351,25 +357,12 @@
       transition: all 0.2s;
     }
     .month-pill:hover { border-color: var(--border-hover); color: var(--text-primary); }
-    .month-pill.active {
-      background: var(--lime);
-      color: #08080a;
-      border-color: var(--lime);
-      font-weight: 800;
-    }
+    .month-pill.active { background: var(--lime); color: #08080a; border-color: var(--lime); font-weight: 800; }
 
-    .filter-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
+    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 768px) { .filter-row { grid-template-columns: 1fr 1fr; } }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
 
     .kpi-card {
@@ -395,16 +388,10 @@
     .kpi-card.highlight .kpi-value { color: var(--lime); }
     .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
-    /* Analytics Grid: Unit Ranking + Project Summary */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 18px;
-    }
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; }
     @media (max-width: 980px) { .analytics-grid { grid-template-columns: 1fr; } }
 
     .bar-list { display: flex; flex-direction: column; gap: 10px; }
-
     .bar-item {
       display: flex;
       flex-direction: column;
@@ -421,30 +408,12 @@
 
     .bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; gap: 8px; }
     .bar-meta-right { color: var(--lime); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
-
-    .bar-track {
-      height: 7px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #9ec400, var(--lime));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .bar-track { height: 7px; background: rgba(255, 255, 255, 0.06); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #9ec400, var(--lime)); border-radius: 999px; transition: width 0.35s ease; }
 
     /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      max-height: 460px;
-    }
-
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); max-height: 460px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
-
     th {
       position: sticky;
       top: 0;
@@ -456,42 +425,15 @@
       white-space: nowrap;
       border-bottom: 1px solid var(--border-subtle);
     }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); color: var(--text-primary); vertical-align: middle; }
     tr.clickable-row { cursor: pointer; transition: background 0.15s; }
     tr:hover td { background: rgba(255, 255, 255, 0.035); }
     tr.active-row td { background: var(--lime-dim); }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-    .badge-lime {
-      background: var(--lime-dim);
-      color: var(--lime);
-      border: 1px solid rgba(210, 255, 0, 0.25);
-    }
-    .credits-cell {
-      font-weight: 800;
-      color: var(--lime);
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-      white-space: nowrap;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.08); color: var(--text-primary); white-space: nowrap; }
+    .badge-lime { background: var(--lime-dim); color: var(--lime); border: 1px solid rgba(210, 255, 0, 0.25); }
+    .credits-cell { font-weight: 800; color: var(--lime); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
-    /* Active filter chip */
     .filter-chip {
       display: inline-flex;
       align-items: center;
@@ -504,19 +446,13 @@
       font-size: 12px;
       font-weight: 600;
     }
-    .filter-chip button {
-      background: none;
-      border: none;
-      color: var(--lime);
-      cursor: pointer;
-      font-weight: 800;
-    }
+    .filter-chip button { background: none; border: none; color: var(--lime); cursor: pointer; font-weight: 800; }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -527,15 +463,16 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -557,247 +494,277 @@
 
     .hidden { display: none !important; }
     .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 13px; }
+    .err-text { color: var(--danger); font-size: 12px; margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
+  <!-- 登入畫面 -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
         <div class="brand-badge">AI</div>
         <div class="brand-text">
-          <h1>EBC AI STUDIO <span class="brand-tag">點數消耗管理</span></h1>
-          <p>AI 影像製作點數登記與使用紀錄一覽表</p>
+          <h1>EBC AI STUDIO</h1>
+          <p>組織內部專用 · 請登入帳號後使用</p>
         </div>
       </div>
 
-      <div class="nav-actions">
-        <div class="nav-tabs">
-          <button class="nav-tab active" data-view="entry" onclick="switchView('entry', this)">填寫表單</button>
-          <button class="nav-tab" data-view="records" onclick="switchView('records', this)">使用紀錄一覽表</button>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label>同仁帳號</label>
+          <input type="text" id="login_user" placeholder="請輸入帳號" required autocomplete="username" />
         </div>
-        <button class="btn-ghost" onclick="openOptionsModal()">⚙ 管理下拉清單</button>
-        <button class="btn-ghost" onclick="loadData()">↻ 重新整理</button>
-      </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label>密碼</label>
+          <input type="password" id="login_pass" placeholder="請輸入密碼" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="loginBtn" class="btn-primary">登入系統</button>
+        <div id="loginError" class="err-text hidden"></div>
+      </form>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-
-    <!-- 頁面 1：填寫表單 -->
-    <section id="entryPanel" class="entry-wrapper">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title"><span class="dot-lime"></span> 新增點數消耗紀錄</div>
-          <span style="font-size:11px;color:var(--text-muted);">* 為必填欄位</span>
-        </div>
-
-        <form id="creditForm" onsubmit="handleSubmit(event)">
-          <div class="form-grid">
-            <div class="form-group" id="dateGroup">
-              <label>日期（可點選月曆） <span class="req">*</span></label>
-              <div class="date-input-wrap">
-                <input type="text" id="f_date" readonly required placeholder="YYYY-MM-DD" onclick="toggleCalendar(event)" />
-                <button type="button" class="date-cal-btn" onclick="toggleCalendar(event)" title="開啟月曆選擇">📅</button>
-              </div>
-              <div id="calPopover" class="cal-popover">
-                <div class="cal-head">
-                  <button type="button" class="cal-nav" onclick="shiftCalMonth(-1)">‹</button>
-                  <span id="calTitle"></span>
-                  <button type="button" class="cal-nav" onclick="shiftCalMonth(1)">›</button>
-                </div>
-                <div class="cal-weekdays">
-                  <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
-                </div>
-                <div id="calDays" class="cal-days"></div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>填表人 / 執行人員 <span class="req">*</span></label>
-              <input type="text" id="f_user" placeholder="例如：王小明" required />
-            </div>
-
-            <div class="form-group">
-              <label>發單 / 需求單位 <span class="req">*</span></label>
-              <select id="f_unit" required></select>
-            </div>
-
-            <div class="form-group">
-              <label>使用帳號 <span class="req">*</span></label>
-              <select id="f_account" required></select>
-            </div>
-
-            <div class="form-group full">
-              <label>專案名稱 <span class="req">*</span></label>
-              <input type="text" id="f_project" placeholder="請填寫正式案名或派工單號（同專案名稱將自動彙總統計）" required />
-            </div>
-
-            <div class="form-group">
-              <label>使用平台 <span class="req">*</span></label>
-              <select id="f_platform" required></select>
-            </div>
-
-            <div class="form-group">
-              <label>使用模型 <span class="req">*</span></label>
-              <select id="f_model" required></select>
-            </div>
-
-            <div class="form-group">
-              <label>用途分類 <span class="req">*</span></label>
-              <select id="f_purpose" required></select>
-            </div>
-
-            <div class="form-group">
-              <label>生成類型 <span class="req">*</span></label>
-              <select id="f_genType" required></select>
-            </div>
-
-            <div class="form-group">
-              <label>消耗點數 <span class="req">*</span></label>
-              <input type="number" id="f_credits" min="0" step="any" placeholder="例如：120" required />
-            </div>
-
-            <div class="form-group">
-              <label>產出數量 / 執行次數</label>
-              <input type="text" id="f_outputCount" placeholder="例如：生成 10 次 / 採用 2 支" />
-            </div>
-
-            <div class="form-group full">
-              <label>備註</label>
-              <textarea id="f_note" placeholder="若選「其他」或有特殊說明請填寫於此"></textarea>
-            </div>
-
-            <div class="form-group full">
-              <button type="submit" id="submitBtn" class="btn-primary">送出並同步紀錄</button>
-            </div>
+  <!-- 主系統（登入後顯示） -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">AI</div>
+          <div class="brand-text">
+            <h1>EBC AI STUDIO <span class="brand-tag">點數消耗管理</span></h1>
+            <p>AI 影像製作點數登記與使用紀錄一覽表</p>
           </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- 頁面 2：使用紀錄一覽表 -->
-    <section id="recordsPanel" class="dashboard-stack hidden">
-
-      <!-- 月份與條件篩選 -->
-      <div class="card">
-        <div class="month-bar" style="margin-bottom: 14px;">
-          <div class="card-title"><span class="dot-lime"></span> 使用紀錄一覽表 · 分月查詢與統計</div>
-          <div id="monthPills" class="month-pills"></div>
         </div>
 
-        <div class="filter-row">
-          <select id="q_unit" onchange="clearProjectFocus(); renderDashboard()">
-            <option value="">所有發單單位</option>
-          </select>
-          <select id="q_platform" onchange="renderDashboard()">
-            <option value="">所有使用平台</option>
-          </select>
-          <select id="q_account" onchange="renderDashboard()">
-            <option value="">所有使用帳號</option>
-          </select>
-          <input type="text" id="q_search" placeholder="搜尋專案名稱、模型或填表人..." oninput="renderDashboard()" />
+        <div class="nav-actions">
+          <div class="nav-tabs">
+            <button class="nav-tab active" data-view="entry" onclick="switchView('entry', this)">填寫表單</button>
+            <button class="nav-tab" data-view="records" onclick="switchView('records', this)">使用紀錄一覽表</button>
+          </div>
+          <button id="btnOptionsAdmin" class="btn-ghost hidden" onclick="openOptionsModal()">⚙ 管理下拉清單</button>
+          <button id="btnUsersAdmin" class="btn-ghost hidden" onclick="openUsersModal()">👤 帳號管理</button>
+          <button class="btn-ghost" onclick="loadData()">↻ 重新整理</button>
+          <span class="user-pill">
+            <strong id="navUserName">—</strong>
+            <span id="navUserRole"></span>
+          </span>
+          <button class="btn-ghost" onclick="handleLogout()">登出</button>
         </div>
       </div>
+    </header>
 
-      <!-- KPI 重點指標（一眼看出誰花最多、哪案花最多） -->
-      <div class="kpi-grid">
-        <div class="kpi-card highlight">
-          <div class="kpi-label">本期總消耗點數</div>
-          <div class="kpi-value" id="kpi_total">0</div>
-          <div class="kpi-sub" id="kpi_month_label">載入中...</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">消耗最多發單單位</div>
-          <div class="kpi-value" id="kpi_top_unit">—</div>
-          <div class="kpi-sub" id="kpi_top_unit_sub">尚無資料</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">消耗最多專案</div>
-          <div class="kpi-value" id="kpi_top_project">—</div>
-          <div class="kpi-sub" id="kpi_top_project_sub">尚無資料</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">正式製作 vs 內部測試</div>
-          <div class="kpi-value" id="kpi_prod_ratio">0%</div>
-          <div class="kpi-sub" id="kpi_prod_sub">正式 0 點 / 測試 0 點</div>
-        </div>
-      </div>
+    <main class="container">
 
-      <!-- 左：發單單位排行 | 右：專案消耗彙總表 -->
-      <div class="analytics-grid">
+      <!-- 頁面 1：填寫表單 -->
+      <section id="entryPanel" class="entry-wrapper">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">發單單位消耗排行</div>
-            <span style="font-size:11px;color:var(--text-muted);">點擊單位可快速篩選</span>
+            <div class="card-title"><span class="dot-lime"></span> 新增點數消耗紀錄</div>
+            <span style="font-size:11px;color:var(--text-muted);">* 為必填欄位</span>
           </div>
-          <div id="unitBars" class="bar-list"></div>
+
+          <form id="creditForm" onsubmit="handleSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group" id="dateGroup">
+                <label>日期（可點選月曆） <span class="req">*</span></label>
+                <div class="date-input-wrap">
+                  <input type="text" id="f_date" readonly required placeholder="YYYY-MM-DD" onclick="toggleCalendar(event)" />
+                  <button type="button" class="date-cal-btn" onclick="toggleCalendar(event)" title="開啟月曆選擇">📅</button>
+                </div>
+                <div id="calPopover" class="cal-popover">
+                  <div class="cal-head">
+                    <button type="button" class="cal-nav" onclick="shiftCalMonth(-1)">‹</button>
+                    <span id="calTitle"></span>
+                    <button type="button" class="cal-nav" onclick="shiftCalMonth(1)">›</button>
+                  </div>
+                  <div class="cal-weekdays">
+                    <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+                  </div>
+                  <div id="calDays" class="cal-days"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>填表人 / 執行人員 <span class="req">*</span></label>
+                <input type="text" id="f_user" placeholder="例如：王小明" required />
+              </div>
+
+              <div class="form-group">
+                <label>發單 / 需求單位 <span class="req">*</span></label>
+                <select id="f_unit" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>使用帳號 <span class="req">*</span></label>
+                <select id="f_account" required></select>
+              </div>
+
+              <div class="form-group full">
+                <label>專案名稱 <span class="req">*</span></label>
+                <input type="text" id="f_project" placeholder="請填寫正式案名或派工單號（同專案名稱將自動彙總統計）" required />
+              </div>
+
+              <div class="form-group">
+                <label>使用平台 <span class="req">*</span></label>
+                <select id="f_platform" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>使用模型 <span class="req">*</span></label>
+                <select id="f_model" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>用途分類 <span class="req">*</span></label>
+                <select id="f_purpose" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>生成類型 <span class="req">*</span></label>
+                <select id="f_genType" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>消耗點數 <span class="req">*</span></label>
+                <input type="number" id="f_credits" min="0" step="any" placeholder="例如：120" required />
+              </div>
+
+              <div class="form-group">
+                <label>產出數量 / 執行次數</label>
+                <input type="text" id="f_outputCount" placeholder="例如：生成 10 次 / 採用 2 支" />
+              </div>
+
+              <div class="form-group full">
+                <label>備註</label>
+                <textarea id="f_note" placeholder="若選「其他」或有特殊說明請填寫於此"></textarea>
+              </div>
+
+              <div class="form-group full">
+                <button type="submit" id="submitBtn" class="btn-primary">送出並同步紀錄</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 頁面 2：使用紀錄一覽表 -->
+      <section id="recordsPanel" class="dashboard-stack hidden">
+        <div class="card">
+          <div class="month-bar" style="margin-bottom: 14px;">
+            <div class="card-title"><span class="dot-lime"></span> 使用紀錄一覽表 · 分月查詢與統計</div>
+            <div id="monthPills" class="month-pills"></div>
+          </div>
+
+          <div class="filter-row">
+            <select id="q_unit" onchange="clearProjectFocus(); renderDashboard()">
+              <option value="">所有發單單位</option>
+            </select>
+            <select id="q_platform" onchange="renderDashboard()">
+              <option value="">所有使用平台</option>
+            </select>
+            <select id="q_account" onchange="renderDashboard()">
+              <option value="">所有使用帳號</option>
+            </select>
+            <input type="text" id="q_search" placeholder="搜尋專案名稱、模型或填表人..." oninput="renderDashboard()" />
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-label">本期總消耗點數</div>
+            <div class="kpi-value" id="kpi_total">0</div>
+            <div class="kpi-sub" id="kpi_month_label">載入中...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">消耗最多發單單位</div>
+            <div class="kpi-value" id="kpi_top_unit">—</div>
+            <div class="kpi-sub" id="kpi_top_unit_sub">尚無資料</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">消耗最多專案</div>
+            <div class="kpi-value" id="kpi_top_project">—</div>
+            <div class="kpi-sub" id="kpi_top_project_sub">尚無資料</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">正式製作 vs 內部測試</div>
+            <div class="kpi-value" id="kpi_prod_ratio">0%</div>
+            <div class="kpi-sub" id="kpi_prod_sub">正式 0 點 / 測試 0 點</div>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">發單單位消耗排行</div>
+              <span style="font-size:11px;color:var(--text-muted);">點擊單位可快速篩選</span>
+            </div>
+            <div id="unitBars" class="bar-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">各專案累計消耗彙總</div>
+              <span style="font-size:11px;color:var(--text-muted);">點擊專案可查看下方明細</span>
+            </div>
+            <div class="table-wrap" style="max-height: 360px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>專案名稱</th>
+                    <th>發單單位</th>
+                    <th>筆數</th>
+                    <th style="text-align:right;">累計點數</th>
+                  </tr>
+                </thead>
+                <tbody id="projectSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">各專案累計消耗彙總</div>
-            <span style="font-size:11px;color:var(--text-muted);">點擊專案可查看下方明細</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div class="card-title">使用紀錄明細</div>
+              <span id="tableCountBadge" class="badge badge-lime">0 筆</span>
+              <span id="projectFocusChip" class="filter-chip hidden">
+                專案：<strong id="projectFocusName"></strong>
+                <button onclick="clearProjectFocus(); renderDashboard();" title="清除專案篩選">✕</button>
+              </span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="q_sort" onchange="renderDashboard()" style="width:auto;padding:6px 10px;font-size:12px;">
+                <option value="date_desc">日期：新 → 舊</option>
+                <option value="credits_desc">點數：高 → 低</option>
+                <option value="date_asc">日期：舊 → 新</option>
+              </select>
+              <button class="btn-ghost" onclick="exportCsv()" style="padding:6px 12px;font-size:12px;">⬇ 匯出 CSV</button>
+            </div>
           </div>
-          <div class="table-wrap" style="max-height: 360px;">
+
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>專案名稱</th>
+                  <th>日期</th>
                   <th>發單單位</th>
-                  <th>筆數</th>
-                  <th style="text-align:right;">累計點數</th>
+                  <th>專案名稱</th>
+                  <th>平台 / 模型</th>
+                  <th>帳號</th>
+                  <th>用途 / 生成類型</th>
+                  <th>填表人</th>
+                  <th>產出 / 備註</th>
+                  <th style="text-align:right;">點數</th>
                 </tr>
               </thead>
-              <tbody id="projectSummaryBody"></tbody>
+              <tbody id="recordsBody"></tbody>
             </table>
           </div>
         </div>
-      </div>
-
-      <!-- 完整流水明細表 -->
-      <div class="card">
-        <div class="card-header">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div class="card-title">使用紀錄明細</div>
-            <span id="tableCountBadge" class="badge badge-lime">0 筆</span>
-            <span id="projectFocusChip" class="filter-chip hidden">
-              專案：<strong id="projectFocusName"></strong>
-              <button onclick="clearProjectFocus(); renderDashboard();" title="清除專案篩選">✕</button>
-            </span>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <select id="q_sort" onchange="renderDashboard()" style="width:auto;padding:6px 10px;font-size:12px;">
-              <option value="date_desc">日期：新 → 舊</option>
-              <option value="credits_desc">點數：高 → 低</option>
-              <option value="date_asc">日期：舊 → 新</option>
-            </select>
-            <button class="btn-ghost" onclick="exportCsv()" style="padding:6px 12px;font-size:12px;">⬇ 匯出 CSV</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>日期</th>
-                <th>發單單位</th>
-                <th>專案名稱</th>
-                <th>平台 / 模型</th>
-                <th>帳號</th>
-                <th>用途 / 生成類型</th>
-                <th>填表人</th>
-                <th>產出 / 備註</th>
-                <th style="text-align:right;">點數</th>
-              </tr>
-            </thead>
-            <tbody id="recordsBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <!-- 下拉清單管理 Modal -->
   <div id="optionsModal" class="modal-backdrop">
@@ -821,12 +788,79 @@
     </div>
   </div>
 
+  <!-- 帳號管理 Modal（僅管理員） -->
+  <div id="usersModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title"><span class="dot-lime"></span> 組織帳號管理</div>
+        <button class="btn-ghost" onclick="closeUsersModal()">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveUser(event)" style="margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle);">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>帳號 <span class="req">*</span></label>
+            <input type="text" id="u_username" placeholder="例如：ming.wang" required />
+          </div>
+          <div class="form-group">
+            <label>密碼 <span class="req">*</span></label>
+            <input type="text" id="u_password" placeholder="設定登入密碼" required />
+          </div>
+          <div class="form-group">
+            <label>姓名 <span class="req">*</span></label>
+            <input type="text" id="u_name" placeholder="例如：王小明" required />
+          </div>
+          <div class="form-group">
+            <label>預設單位</label>
+            <select id="u_unit"></select>
+          </div>
+          <div class="form-group">
+            <label>角色權限</label>
+            <select id="u_role">
+              <option value="user">一般同仁 (填表與查詢)</option>
+              <option value="admin">管理員 (含帳號與清單管理)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>帳號狀態</label>
+            <select id="u_status">
+              <option value="啟用">啟用</option>
+              <option value="停用">停用</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+          <button type="submit" id="saveUserBtn" class="btn-primary" style="width:auto; margin-top:0;">新增 / 更新帳號</button>
+        </div>
+      </form>
+
+      <div class="table-wrap" style="max-height: 260px;">
+        <table>
+          <thead>
+            <tr>
+              <th>帳號</th>
+              <th>姓名</th>
+              <th>單位</th>
+              <th>角色</th>
+              <th>狀態</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz3H24z1YRVyWLkqXKXjrkWhw59M-yDE3j3LtZplxS43eZJA_DOMGaV2ZqTnZlHzC7Qag/exec';
     const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+    const TOKEN_KEY = 'ebc_ai_session_token';
 
+    let sessionToken = localStorage.getItem(TOKEN_KEY) || '';
+    let currentUser = null;
     let allRecords = [];
     let allOptions = {};
     let selectedMonth = '';
@@ -891,6 +925,108 @@
       }
     });
 
+    // ===== 登入與驗證 =====
+    async function apiCall(action, bodyObj = {}, isGet = false) {
+      if (isGAS) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          if (action === 'login') runner.gasLogin(bodyObj.username, bodyObj.password);
+          else if (action === 'getData') runner.gasGetDashboard(sessionToken);
+          else if (action === 'submitRecord') runner.gasSubmitRecord(sessionToken, bodyObj.payload);
+          else if (action === 'saveDropdownCategory') runner.gasSaveDropdown(sessionToken, bodyObj.category, bodyObj.items);
+          else if (action === 'getUsers') runner.gasGetUsers(sessionToken);
+          else if (action === 'saveUser') runner.gasSaveUser(sessionToken, bodyObj.user);
+          else if (action === 'deleteUser') runner.gasDeleteUser(sessionToken, bodyObj.username);
+        });
+      }
+
+      if (isGet) {
+        const res = await fetch(`${GAS_API_URL}?action=${encodeURIComponent(action)}&token=${encodeURIComponent(sessionToken)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      }
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: sessionToken, ...bodyObj })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errEl = document.getElementById('loginError');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = '驗證中...';
+
+      try {
+        const res = await apiCall('login', {
+          username: document.getElementById('login_user').value,
+          password: document.getElementById('login_pass').value
+        });
+        if (!res.ok) {
+          errEl.textContent = res.error || '登入失敗';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        sessionToken = res.token;
+        localStorage.setItem(TOKEN_KEY, sessionToken);
+        currentUser = res.user;
+        enterApp();
+      } catch (err) {
+        errEl.textContent = '連線失敗：' + err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '登入系統';
+      }
+    }
+
+    function handleLogout() {
+      apiCall('logout', {}).catch(() => {});
+      sessionToken = '';
+      currentUser = null;
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('login_pass').value = '';
+    }
+
+    function forceBackToLogin(msg) {
+      sessionToken = '';
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      if (msg) showToast(msg);
+    }
+
+    async function enterApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      await loadData();
+    }
+
+    function applyUserContext() {
+      if (!currentUser) return;
+      document.getElementById('navUserName').textContent = currentUser.name;
+      document.getElementById('navUserRole').textContent = currentUser.role === 'admin' ? '(管理員)' : '';
+      if (currentUser.role === 'admin') {
+        document.getElementById('btnOptionsAdmin').classList.remove('hidden');
+        document.getElementById('btnUsersAdmin').classList.remove('hidden');
+      } else {
+        document.getElementById('btnOptionsAdmin').classList.add('hidden');
+        document.getElementById('btnUsersAdmin').classList.add('hidden');
+      }
+      const fillerInput = document.getElementById('f_user');
+      if (!fillerInput.value) fillerInput.value = currentUser.name;
+      if (currentUser.unit && (allOptions['需求單位'] || []).includes(currentUser.unit)) {
+        document.getElementById('f_unit').value = currentUser.unit;
+      }
+    }
+
     // ===== 頁面切換 =====
     function switchView(view, btn) {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -914,43 +1050,19 @@
       setTimeout(() => el.classList.remove('show'), 3200);
     }
 
-    // ===== API 讀寫 =====
-    async function apiGetData() {
-      if (isGAS) {
-        return new Promise((resolve, reject) => {
-          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getDashboardData();
-        });
-      }
-      const res = await fetch(`${GAS_API_URL}?action=getData`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
-    }
-
-    async function apiPost(action, bodyObj) {
-      if (isGAS) {
-        return new Promise((resolve, reject) => {
-          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
-          if (action === 'submitRecord') runner.submitRecord(bodyObj.payload);
-          else if (action === 'saveDropdownCategory') runner.saveDropdownCategory(bodyObj.category, bodyObj.items);
-        });
-      }
-      const res = await fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, ...bodyObj })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || 'API 錯誤');
-      return action === 'submitRecord' ? json.data : json.options;
-    }
-
     async function loadData() {
       try {
-        const res = await apiGetData();
-        allRecords = res.records || [];
-        allOptions = res.options || {};
+        const res = await apiCall('getData', {}, true);
+        if (!res.ok) {
+          if (res.authError) { forceBackToLogin(res.error); return; }
+          showToast('讀取失敗：' + res.error);
+          return;
+        }
+        currentUser = res.user;
+        allRecords = res.data.records || [];
+        allOptions = res.data.options || {};
         populateSelects();
+        applyUserContext();
         buildMonthPills();
         renderDashboard();
       } catch (err) {
@@ -1049,7 +1161,6 @@
       renderDashboard();
     }
 
-    // ===== 渲染使用紀錄一覽表 =====
     function renderDashboard() {
       const unitFilter = document.getElementById('q_unit').value;
       const platFilter = document.getElementById('q_platform').value;
@@ -1057,7 +1168,6 @@
       const kw = document.getElementById('q_search').value.trim().toLowerCase();
       const sortMode = document.getElementById('q_sort').value;
 
-      // 基礎區間篩選（供排行與專案彙總用）
       const baseFiltered = allRecords.filter(r => {
         if (selectedMonth !== 'ALL' && r.month !== selectedMonth) return false;
         if (unitFilter && r.unit !== unitFilter) return false;
@@ -1070,7 +1180,6 @@
         return true;
       });
 
-      // 統計 KPI、發單單位排行、專案彙總
       let total = 0, prod = 0, test = 0;
       const byUnit = {};
       const byProject = {};
@@ -1092,7 +1201,6 @@
       const sortedUnits = Object.entries(byUnit).sort((a, b) => b[1] - a[1]);
       const sortedProjects = Object.values(byProject).sort((a, b) => b.credits - a.credits);
 
-      // KPI 卡片
       document.getElementById('kpi_total').textContent = total.toLocaleString();
       document.getElementById('kpi_month_label').textContent =
         `${selectedMonth === 'ALL' ? '全部月份' : selectedMonth} · 共 ${baseFiltered.length} 筆`;
@@ -1120,7 +1228,6 @@
       document.getElementById('kpi_prod_ratio').textContent = `${prodPct}%`;
       document.getElementById('kpi_prod_sub').textContent = `正式 ${prod.toLocaleString()} 點 / 測試 ${test.toLocaleString()} 點`;
 
-      // 發單單位排行條
       const unitContainer = document.getElementById('unitBars');
       if (sortedUnits.length === 0) {
         unitContainer.innerHTML = '<div class="empty-state">本月尚無符合條件的紀錄</div>';
@@ -1142,7 +1249,6 @@
         }).join('');
       }
 
-      // 各專案累計彙總表
       const projBody = document.getElementById('projectSummaryBody');
       if (sortedProjects.length === 0) {
         projBody.innerHTML = '<tr><td colspan="4" class="empty-state">本月尚無專案紀錄</td></tr>';
@@ -1157,7 +1263,6 @@
         `).join('');
       }
 
-      // 明細表（若點擊特定專案則再過濾）
       let detailRows = focusedProject
         ? baseFiltered.filter(r => (r.project || '未命名專案') === focusedProject)
         : [...baseFiltered];
@@ -1205,10 +1310,7 @@
     }
 
     function exportCsv() {
-      if (currentDetailRows.length === 0) {
-        showToast('目前沒有可匯出的資料');
-        return;
-      }
+      if (currentDetailRows.length === 0) { showToast('目前沒有可匯出的資料'); return; }
       const headers = ['日期', '發單單位', '專案名稱', '使用平台', '使用模型', '使用帳號', '用途分類', '生成類型', '填表人', '產出數量', '備註', '消耗點數'];
       const lines = [headers.join(',')];
       currentDetailRows.forEach(r => {
@@ -1247,9 +1349,14 @@
       };
 
       try {
-        const res = await apiPost('submitRecord', { payload });
-        allRecords = res.records || [];
-        allOptions = res.options || {};
+        const res = await apiCall('submitRecord', { payload });
+        if (!res.ok) {
+          if (res.authError) { forceBackToLogin(res.error); return; }
+          showToast('送出失敗：' + res.error);
+          return;
+        }
+        allRecords = res.data.records || [];
+        allOptions = res.data.options || {};
         if (payload.date) selectedMonth = payload.date.slice(0, 7);
         buildMonthPills();
         renderDashboard();
@@ -1266,7 +1373,7 @@
       }
     }
 
-    // Dropdown Options Modal
+    // ===== 下拉清單管理 Modal =====
     function openOptionsModal() {
       const sel = document.getElementById('opt_category');
       sel.innerHTML = '';
@@ -1279,24 +1386,21 @@
       loadCategoryIntoEditor();
       document.getElementById('optionsModal').classList.add('open');
     }
-
     function closeOptionsModal() { document.getElementById('optionsModal').classList.remove('open'); }
-
     function loadCategoryIntoEditor() {
       const cat = document.getElementById('opt_category').value;
       document.getElementById('opt_textarea').value = (allOptions[cat] || []).join('\n');
     }
-
     async function saveCategoryOptions() {
       const cat = document.getElementById('opt_category').value;
       const items = document.getElementById('opt_textarea').value.split('\n').map(s => s.trim()).filter(Boolean);
       const btn = document.getElementById('saveOptBtn');
       btn.disabled = true;
       btn.textContent = '儲存中...';
-
       try {
-        const opts = await apiPost('saveDropdownCategory', { category: cat, items });
-        allOptions = opts;
+        const res = await apiCall('saveDropdownCategory', { category: cat, items });
+        if (!res.ok) { showToast(res.error); return; }
+        allOptions = res.options;
         populateSelects();
         closeOptionsModal();
         showToast(`✓ 已更新「${cat}」下拉清單`);
@@ -1308,16 +1412,107 @@
       }
     }
 
+    // ===== 帳號管理 Modal =====
+    async function openUsersModal() {
+      const unitSel = document.getElementById('u_unit');
+      unitSel.innerHTML = '<option value="">未指定</option>';
+      (allOptions['需求單位'] || []).forEach(u => {
+        const o = document.createElement('option');
+        o.value = u;
+        o.textContent = u;
+        unitSel.appendChild(o);
+      });
+      document.getElementById('usersModal').classList.add('open');
+      await refreshUsersTable();
+    }
+    function closeUsersModal() { document.getElementById('usersModal').classList.remove('open'); }
+
+    async function refreshUsersTable() {
+      const tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-state">載入中...</td></tr>';
+      try {
+        const res = await apiCall('getUsers', {});
+        if (!res.ok) { showToast(res.error); return; }
+        renderUsersRows(res.users || []);
+      } catch (err) {
+        showToast('讀取帳號失敗：' + err.message);
+      }
+    }
+
+    function renderUsersRows(users) {
+      const tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td style="font-weight:700;">${escapeHtml(u.username)}</td>
+          <td>${escapeHtml(u.name)}</td>
+          <td>${escapeHtml(u.unit || '—')}</td>
+          <td><span class="badge ${u.role === 'admin' ? 'badge-lime' : ''}">${u.role === 'admin' ? '管理員' : '一般'}</span></td>
+          <td>${escapeHtml(u.status)}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn-ghost" style="padding:4px 8px;font-size:11px;" onclick='editUserRow(${JSON.stringify(u)})'>編輯</button>
+            <button class="btn-ghost" style="padding:4px 8px;font-size:11px;color:var(--danger);" onclick="deleteUserRow('${escapeAttr(u.username)}')">刪除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editUserRow(u) {
+      document.getElementById('u_username').value = u.username;
+      document.getElementById('u_password').value = u.password;
+      document.getElementById('u_name').value = u.name;
+      document.getElementById('u_unit').value = u.unit || '';
+      document.getElementById('u_role').value = u.role || 'user';
+      document.getElementById('u_status').value = u.status || '啟用';
+    }
+
+    async function handleSaveUser(e) {
+      e.preventDefault();
+      const btn = document.getElementById('saveUserBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiCall('saveUser', {
+          user: {
+            username: document.getElementById('u_username').value,
+            password: document.getElementById('u_password').value,
+            name: document.getElementById('u_name').value,
+            unit: document.getElementById('u_unit').value,
+            role: document.getElementById('u_role').value,
+            status: document.getElementById('u_status').value
+          }
+        });
+        if (!res.ok) { showToast(res.error); return; }
+        renderUsersRows(res.users || []);
+        showToast('✓ 帳號已儲存');
+      } catch (err) {
+        showToast('儲存失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteUserRow(username) {
+      if (!confirm(`確定要刪除帳號「${username}」嗎？`)) return;
+      try {
+        const res = await apiCall('deleteUser', { username });
+        if (!res.ok) { showToast(res.error); return; }
+        renderUsersRows(res.users || []);
+        showToast(`✓ 已刪除帳號 ${username}`);
+      } catch (err) {
+        showToast('刪除失敗：' + err.message);
+      }
+    }
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       })[m]);
     }
-    function escapeAttr(str) {
-      return String(str || '').replace(/'/g, "\\'");
-    }
+    function escapeAttr(str) { return String(str || '').replace(/'/g, "\\'"); }
 
-    loadData();
+    // 啟動檢查 Session
+    if (sessionToken) {
+      enterApp();
+    }
   </script>
 </body>
 </html>
