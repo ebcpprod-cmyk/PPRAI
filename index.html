@@ -1034,7 +1034,7 @@
       }
       const fillerInput = document.getElementById('f_user');
       if (!fillerInput.value) fillerInput.value = currentUser.name;
-      if (currentUser.unit && (allOptions['需求單位'] || []).includes(currentUser.unit)) {
+      if (currentUser.unit && (allOptions['執行單位'] || []).includes(currentUser.unit)) {
         document.getElementById('f_execUnit').value = currentUser.unit;
       }
     }
@@ -1085,7 +1085,7 @@
     function populateSelects() {
       const map = {
         'f_unit': '需求單位',
-        'f_execUnit': '需求單位',
+        'f_execUnit': '執行單位',
         'f_account': '使用帳號',
         'f_platform': '使用平台',
         'f_model': '使用模型',
@@ -1470,7 +1470,7 @@
     async function openUsersModal() {
       const unitSel = document.getElementById('u_unit');
       unitSel.innerHTML = '<option value="">未指定</option>';
-      (allOptions['需求單位'] || []).forEach(u => {
+      (allOptions['執行單位'] || []).forEach(u => {
         const o = document.createElement('option');
         o.value = u;
         o.textContent = u;
