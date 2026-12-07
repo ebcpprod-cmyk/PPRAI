@@ -258,7 +258,81 @@
     }
 
     select option { background: #16161b; color: var(--text-primary); }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+    }
     textarea { resize: vertical; min-height: 72px; }
+
+    /* Form Section Headers & Highlighted Credits */
+    .form-section-title {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .form-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+    .credits-input {
+      font-size: 18px !important;
+      font-weight: 800 !important;
+      color: var(--lime) !important;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    /* Custom Dark Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-void); }
+    ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+
+    /* Top Loading Bar */
+    .top-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--lime), #ffffff);
+      z-index: 300;
+      transition: width 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      box-shadow: 0 0 10px var(--lime);
+    }
+    .top-loader.active { width: 78%; opacity: 1; }
+    .top-loader.done { width: 100%; opacity: 0; }
+
+    /* Rank Badge */
+    .rank-badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      margin-right: 6px;
+    }
+    .rank-badge.top1 { background: var(--lime); color: #08080a; }
 
     /* Custom Date Picker */
     .date-input-wrap { position: relative; display: flex; align-items: center; }
@@ -498,6 +572,7 @@
   </style>
 </head>
 <body>
+  <div id="topLoader" class="top-loader"></div>
 
   <!-- 登入畫面 -->
   <div id="loginScreen" class="login-screen">
@@ -566,6 +641,7 @@
 
           <form id="creditForm" onsubmit="handleSubmit(event)">
             <div class="form-grid">
+              <div class="form-section-title" style="margin-top:0;">01 / 基本與人員歸屬</div>
               <div class="form-group" id="dateGroup">
                 <label>日期（可點選月曆） <span class="req">*</span></label>
                 <div class="date-input-wrap">
@@ -610,6 +686,7 @@
                 <input type="text" id="f_user" placeholder="登入後自動帶入" required />
               </div>
 
+              <div class="form-section-title">02 / 專案與 AI 平台設定</div>
               <div class="form-group full">
                 <label>專案名稱 <span class="req">*</span></label>
                 <input type="text" id="f_project" placeholder="請填寫正式案名或派工單號（同專案名稱將自動彙總統計）" required />
@@ -635,9 +712,10 @@
                 <select id="f_genType" required></select>
               </div>
 
+              <div class="form-section-title">03 / 點數消耗與產出備註</div>
               <div class="form-group">
                 <label>消耗點數 <span class="req">*</span></label>
-                <input type="number" id="f_credits" min="0" step="any" placeholder="例如：120" required />
+                <input type="number" id="f_credits" class="credits-input" min="0" step="any" placeholder="0" required />
               </div>
 
               <div class="form-group">
@@ -937,33 +1015,50 @@
     });
 
     // ===== 登入與驗證 =====
-    async function apiCall(action, bodyObj = {}, isGet = false) {
-      if (isGAS) {
-        return new Promise((resolve, reject) => {
-          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
-          if (action === 'login') runner.gasLogin(bodyObj.username, bodyObj.password);
-          else if (action === 'getData') runner.gasGetDashboard(sessionToken);
-          else if (action === 'submitRecord') runner.gasSubmitRecord(sessionToken, bodyObj.payload);
-          else if (action === 'deleteRecord') runner.gasDeleteRecord(sessionToken, bodyObj.rowIndex, bodyObj.timestamp);
-          else if (action === 'saveDropdownCategory') runner.gasSaveDropdown(sessionToken, bodyObj.category, bodyObj.items);
-          else if (action === 'getUsers') runner.gasGetUsers(sessionToken);
-          else if (action === 'saveUser') runner.gasSaveUser(sessionToken, bodyObj.user);
-          else if (action === 'deleteUser') runner.gasDeleteUser(sessionToken, bodyObj.username);
-        });
+    function setLoader(active) {
+      const el = document.getElementById('topLoader');
+      if (!el) return;
+      if (active) {
+        el.classList.remove('done');
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+        el.classList.add('done');
       }
+    }
 
-      if (isGet) {
-        const res = await fetch(`${GAS_API_URL}?action=${encodeURIComponent(action)}&token=${encodeURIComponent(sessionToken)}`);
+    async function apiCall(action, bodyObj = {}, isGet = false) {
+      setLoader(true);
+      try {
+        if (isGAS) {
+          return await new Promise((resolve, reject) => {
+            const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+            if (action === 'login') runner.gasLogin(bodyObj.username, bodyObj.password);
+            else if (action === 'getData') runner.gasGetDashboard(sessionToken);
+            else if (action === 'submitRecord') runner.gasSubmitRecord(sessionToken, bodyObj.payload);
+            else if (action === 'deleteRecord') runner.gasDeleteRecord(sessionToken, bodyObj.rowIndex, bodyObj.timestamp);
+            else if (action === 'saveDropdownCategory') runner.gasSaveDropdown(sessionToken, bodyObj.category, bodyObj.items);
+            else if (action === 'getUsers') runner.gasGetUsers(sessionToken);
+            else if (action === 'saveUser') runner.gasSaveUser(sessionToken, bodyObj.user);
+            else if (action === 'deleteUser') runner.gasDeleteUser(sessionToken, bodyObj.username);
+          });
+        }
+
+        if (isGet) {
+          const res = await fetch(`${GAS_API_URL}?action=${encodeURIComponent(action)}&token=${encodeURIComponent(sessionToken)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        }
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, token: sessionToken, ...bodyObj })
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.json();
+      } finally {
+        setLoader(false);
       }
-      const res = await fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, token: sessionToken, ...bodyObj })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
     }
 
     async function handleLogin(e) {
@@ -1246,14 +1341,14 @@
         unitContainer.innerHTML = '<div class="empty-state">本月尚無符合條件的紀錄</div>';
       } else {
         const maxU = sortedUnits[0][1] || 1;
-        unitContainer.innerHTML = sortedUnits.map(([name, val]) => {
+        unitContainer.innerHTML = sortedUnits.map(([name, val], idx) => {
           const barW = Math.max(4, Math.round((val / maxU) * 100));
           const share = total ? Math.round((val / total) * 100) : 0;
           const isAct = unitFilter === name ? 'active-filter' : '';
           return `
             <div class="bar-item ${isAct}" onclick="toggleUnitFilter('${escapeAttr(name)}')">
               <div class="bar-meta">
-                <span>${escapeHtml(name)}</span>
+                <span><span class="rank-badge ${idx === 0 ? 'top1' : ''}">#${idx + 1}</span>${escapeHtml(name)}</span>
                 <span class="bar-meta-right">${val.toLocaleString()} 點 (${share}%)</span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width:${barW}%"></div></div>
