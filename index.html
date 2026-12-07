@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBC AI Studio | 點數消耗紀錄與查詢系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #08080a;
+      --bg-surface: #111115;
+      --bg-elevated: #18181e;
+      --bg-input: #0d0d11;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(210, 255, 0, 0.45);
+      --lime: #d2ff00;
+      --lime-dim: rgba(210, 255, 0, 0.12);
+      --lime-glow: rgba(210, 255, 0, 0.25);
+      --text-primary: #f4f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --danger: #ff4d4f;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(210, 255, 0, 0.08), transparent),
+        radial-gradient(circle at 90% 80%, rgba(210, 255, 0, 0.03), transparent);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 8, 10, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: #08080a;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 0 20px var(--lime-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--lime-dim);
+      color: var(--lime);
+      border: 1px solid rgba(210, 255, 0, 0.3);
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--bg-surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover { color: var(--text-primary); }
+    .nav-tab.active {
+      background: var(--lime);
+      color: #08080a;
+      box-shadow: 0 2px 12px var(--lime-glow);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      color: var(--lime);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-lime {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+    }
+
+    /* Form Styles */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .req { color: var(--lime); font-weight: 800; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px var(--lime-dim);
+    }
+
+    select option {
+      background: #16161b;
+      color: var(--text-primary);
+    }
+
+    textarea { resize: vertical; min-height: 68px; }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 8px;
+      background: var(--lime);
+      color: #08080a;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 4px 20px var(--lime-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 26px rgba(210, 255, 0, 0.4); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    /* Dashboard & Monthly Filter */
+    .dashboard-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .month-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .month-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .month-pill:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .month-pill.active {
+      background: var(--lime);
+      color: #08080a;
+      border-color: var(--lime);
+      font-weight: 800;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .filter-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.highlight {
+      border-color: rgba(210, 255, 0, 0.35);
+      background: linear-gradient(145deg, rgba(210, 255, 0, 0.08), var(--bg-elevated));
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .kpi-card.highlight .kpi-value { color: var(--lime); }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Charts Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-item { display: flex; flex-direction: column; gap: 5px; }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bar-meta span:last-child { color: var(--lime); font-variant-numeric: tabular-nums; }
+
+    .bar-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9ec400, var(--lime));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 11px 12px;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .badge-lime {
+      background: var(--lime-dim);
+      color: var(--lime);
+      border: 1px solid rgba(210, 255, 0, 0.25);
+    }
+
+    .credits-cell {
+      font-weight: 800;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Modal for Dropdown Management */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--lime);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .hidden { display: none !important; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div class="brand-text">
+          <h1>EBC AI STUDIO <span class="brand-tag">點數消耗管理</span></h1>
+          <p>整合登記與分月查詢儀表板 · 即時同步 Google 試算表</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-view="split" onclick="switchView('split', this)">整合檢視</button>
+          <button class="nav-tab" data-view="entry" onclick="switchView('entry', this)">僅填寫表單</button>
+          <button class="nav-tab" data-view="query" onclick="switchView('query', this)">僅月份查詢</button>
+        </div>
+        <button class="btn-ghost" onclick="openOptionsModal()">⚙ 管理下拉清單</button>
+        <button class="btn-ghost" onclick="loadData()">↻ 重新整理</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="workspaceGrid" class="workspace-grid">
+
+      <!-- 左側：輸入介面 -->
+      <section id="entryPanel" class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot-lime"></span> 新增點數消耗紀錄</div>
+          <span style="font-size:11px;color:var(--text-muted);">* 為必填欄位</span>
+        </div>
+
+        <form id="creditForm" onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>日期 <span class="req">*</span></label>
+              <input type="date" id="f_date" required />
+            </div>
+
+            <div class="form-group">
+              <label>填表人 / 執行人員 <span class="req">*</span></label>
+              <input type="text" id="f_user" placeholder="例如：王小明" required />
+            </div>
+
+            <div class="form-group">
+              <label>需求單位 <span class="req">*</span></label>
+              <select id="f_unit" required></select>
+            </div>
+
+            <div class="form-group">
+              <label>使用帳號 <span class="req">*</span></label>
+              <select id="f_account" required></select>
+            </div>
+
+            <div class="form-group full">
+              <label>專案名稱 <span class="req">*</span></label>
+              <input type="text" id="f_project" placeholder="請填寫正式案名或派工單號" required />
+            </div>
+
+            <div class="form-group">
+              <label>使用平台 <span class="req">*</span></label>
+              <select id="f_platform" required></select>
+            </div>
+
+            <div class="form-group">
+              <label>使用模型 <span class="req">*</span></label>
+              <select id="f_model" required></select>
+            </div>
+
+            <div class="form-group">
+              <label>用途分類 <span class="req">*</span></label>
+              <select id="f_purpose" required></select>
+            </div>
+
+            <div class="form-group">
+              <label>生成類型 <span class="req">*</span></label>
+              <select id="f_genType" required></select>
+            </div>
+
+            <div class="form-group">
+              <label>消耗點數 <span class="req">*</span></label>
+              <input type="number" id="f_credits" min="0" step="any" placeholder="例如：120" required />
+            </div>
+
+            <div class="form-group">
+              <label>產出數量 / 執行次數</label>
+              <input type="text" id="f_outputCount" placeholder="例如：生成 10 次 / 採用 2 支" />
+            </div>
+
+            <div class="form-group full">
+              <label>備註</label>
+              <textarea id="f_note" placeholder="若選「其他」或有特殊說明請填寫於此"></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" id="submitBtn" class="btn-primary">送出並同步紀錄</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- 右側：分月份查詢介面 -->
+      <section id="queryPanel" class="dashboard-stack">
+
+        <!-- 月份選擇與篩選 -->
+        <div class="card">
+          <div class="month-bar" style="margin-bottom: 14px;">
+            <div class="card-title"><span class="dot-lime"></span> 分月份查詢與統計</div>
+            <div id="monthPills" class="month-pills"></div>
+          </div>
+
+          <div class="filter-row">
+            <select id="q_unit" onchange="renderDashboard()">
+              <option value="">所有需求單位</option>
+            </select>
+            <select id="q_platform" onchange="renderDashboard()">
+              <option value="">所有使用平台</option>
+            </select>
+            <select id="q_account" onchange="renderDashboard()">
+              <option value="">所有使用帳號</option>
+            </select>
+            <input type="text" id="q_search" placeholder="搜尋專案名稱、模型或填表人..." oninput="renderDashboard()" />
+          </div>
+        </div>
+
+        <!-- KPI 總覽 -->
+        <div class="kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-label">篩選區間總消耗點數</div>
+            <div class="kpi-value" id="kpi_total">0</div>
+            <div class="kpi-sub" id="kpi_month_label">載入中...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">紀錄筆數</div>
+            <div class="kpi-value" id="kpi_count">0</div>
+            <div class="kpi-sub">筆有效消耗登記</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">正式製作 / 商案點數</div>
+            <div class="kpi-value" id="kpi_prod">0</div>
+            <div class="kpi-sub">正式產出佔比 <span id="kpi_prod_pct">0%</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">內部測試 / 試錯點數</div>
+            <div class="kpi-value" id="kpi_test">0</div>
+            <div class="kpi-sub">測試佔比 <span id="kpi_test_pct">0%</span></div>
+          </div>
+        </div>
+
+        <!-- 單位與專案排行圖表 -->
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">各單位點數消耗排行</div>
+            </div>
+            <div id="unitBars" class="bar-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">專案點數消耗 Top 8</div>
+            </div>
+            <div id="projectBars" class="bar-list"></div>
+          </div>
+        </div>
+
+        <!-- 帳號與平台分佈 + 明細表 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">消耗明細紀錄</div>
+            <span id="tableCountBadge" class="badge badge-lime">0 筆</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>單位</th>
+                  <th>專案名稱</th>
+                  <th>平台 / 模型</th>
+                  <th>帳號</th>
+                  <th>用途</th>
+                  <th>填表人</th>
+                  <th style="text-align:right;">點數</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- 下拉清單管理 Modal -->
+  <div id="optionsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title"><span class="dot-lime"></span> 管理下拉清單選項</div>
+        <button class="btn-ghost" onclick="closeOptionsModal()">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label>選擇要編輯的欄位</label>
+        <select id="opt_category" onchange="loadCategoryIntoEditor()"></select>
+      </div>
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label>選項列表（每行一個選項，可直接新增、修改或刪除）</label>
+        <textarea id="opt_textarea" style="min-height: 220px; font-family: monospace;"></textarea>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn-ghost" onclick="closeOptionsModal()">取消</button>
+        <button class="btn-primary" style="width:auto; margin-top:0;" id="saveOptBtn" onclick="saveCategoryOptions()">儲存清單</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Google Apps Script API 網址（GitHub Pages 模式下會透過 fetch 呼叫此網址）
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz3H24z1YRVyWLkqXKXjrkWhw59M-yDE3j3LtZplxS43eZJA_DOMGaV2ZqTnZlHzC7Qag/exec';
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+    let allRecords = [];
+    let allOptions = {};
+    let selectedMonth = '';
+
+    // 初始化今天日期
+    document.getElementById('f_date').value = new Date().toISOString().slice(0, 10);
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function switchView(view, btn) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const grid = document.getElementById('workspaceGrid');
+      const entry = document.getElementById('entryPanel');
+      const query = document.getElementById('queryPanel');
+
+      if (view === 'split') {
+        grid.style.gridTemplateColumns = '';
+        entry.classList.remove('hidden');
+        query.classList.remove('hidden');
+      } else if (view === 'entry') {
+        grid.style.gridTemplateColumns = 'minmax(320px, 640px)';
+        grid.style.justifyContent = 'center';
+        entry.classList.remove('hidden');
+        query.classList.add('hidden');
+      } else {
+        grid.style.gridTemplateColumns = '1fr';
+        entry.classList.add('hidden');
+        query.classList.remove('hidden');
+      }
+    }
+
+    async function apiGetData() {
+      if (isGAS) {
+        return new Promise((resolve, reject) => {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getDashboardData();
+        });
+      }
+      const res = await fetch(`${GAS_API_URL}?action=getData`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function apiPost(action, bodyObj) {
+      if (isGAS) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+          if (action === 'submitRecord') runner.submitRecord(bodyObj.payload);
+          else if (action === 'saveDropdownCategory') runner.saveDropdownCategory(bodyObj.category, bodyObj.items);
+        });
+      }
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...bodyObj })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'API 錯誤');
+      return action === 'submitRecord' ? json.data : json.options;
+    }
+
+    async function loadData() {
+      try {
+        const res = await apiGetData();
+        allRecords = res.records || [];
+        allOptions = res.options || {};
+        populateSelects();
+        buildMonthPills();
+        renderDashboard();
+      } catch (err) {
+        showToast('讀取資料失敗：' + err.message);
+      }
+    }
+
+    function populateSelects() {
+      const map = {
+        'f_unit': '需求單位',
+        'f_account': '使用帳號',
+        'f_platform': '使用平台',
+        'f_model': '使用模型',
+        'f_purpose': '用途分類',
+        'f_genType': '生成類型'
+      };
+      Object.entries(map).forEach(([id, key]) => {
+        const sel = document.getElementById(id);
+        const cur = sel.value;
+        sel.innerHTML = '';
+        (allOptions[key] || []).forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          sel.appendChild(o);
+        });
+        if (cur && (allOptions[key] || []).includes(cur)) sel.value = cur;
+      });
+
+      // 查詢篩選器
+      const filterMap = {
+        'q_unit': ['所有需求單位', '需求單位'],
+        'q_platform': ['所有使用平台', '使用平台'],
+        'q_account': ['所有使用帳號', '使用帳號']
+      };
+      Object.entries(filterMap).forEach(([id, [allLabel, key]]) => {
+        const sel = document.getElementById(id);
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">${allLabel}</option>`;
+        (allOptions[key] || []).forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          sel.appendChild(o);
+        });
+        sel.value = cur;
+      });
+    }
+
+    function buildMonthPills() {
+      const monthsSet = new Set();
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      monthsSet.add(currentMonth);
+      allRecords.forEach(r => { if (r.month) monthsSet.add(r.month); });
+
+      const months = Array.from(monthsSet).sort((a, b) => b.localeCompare(a));
+      if (!selectedMonth) selectedMonth = currentMonth;
+
+      const container = document.getElementById('monthPills');
+      container.innerHTML = '';
+
+      months.forEach(m => {
+        const btn = document.createElement('button');
+        btn.className = 'month-pill' + (selectedMonth === m ? ' active' : '');
+        btn.textContent = m;
+        btn.onclick = () => { selectedMonth = m; buildMonthPills(); renderDashboard(); };
+        container.appendChild(btn);
+      });
+
+      const allBtn = document.createElement('button');
+      allBtn.className = 'month-pill' + (selectedMonth === 'ALL' ? ' active' : '');
+      allBtn.textContent = '全部月份';
+      allBtn.onclick = () => { selectedMonth = 'ALL'; buildMonthPills(); renderDashboard(); };
+      container.appendChild(allBtn);
+    }
+
+    function renderDashboard() {
+      const unitFilter = document.getElementById('q_unit').value;
+      const platFilter = document.getElementById('q_platform').value;
+      const accFilter = document.getElementById('q_account').value;
+      const kw = document.getElementById('q_search').value.trim().toLowerCase();
+
+      const filtered = allRecords.filter(r => {
+        if (selectedMonth !== 'ALL' && r.month !== selectedMonth) return false;
+        if (unitFilter && r.unit !== unitFilter) return false;
+        if (platFilter && r.platform !== platFilter) return false;
+        if (accFilter && r.account !== accFilter) return false;
+        if (kw) {
+          const hay = `${r.project} ${r.model} ${r.user} ${r.note}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      // KPIs
+      let total = 0, prod = 0, test = 0;
+      const byUnit = {};
+      const byProject = {};
+
+      filtered.forEach(r => {
+        total += r.credits;
+        if (r.purpose.includes('正式') || r.purpose.includes('商案')) prod += r.credits;
+        if (r.purpose.includes('測試')) test += r.credits;
+        byUnit[r.unit || '未分類'] = (byUnit[r.unit || '未分類'] || 0) + r.credits;
+        byProject[r.project || '未命名專案'] = (byProject[r.project || '未命名專案'] || 0) + r.credits;
+      });
+
+      document.getElementById('kpi_total').textContent = total.toLocaleString();
+      document.getElementById('kpi_month_label').textContent = selectedMonth === 'ALL' ? '累計全部月份' : `${selectedMonth} 月份統計`;
+      document.getElementById('kpi_count').textContent = filtered.length.toLocaleString();
+      document.getElementById('kpi_prod').textContent = prod.toLocaleString();
+      document.getElementById('kpi_prod_pct').textContent = total ? Math.round((prod / total) * 100) + '%' : '0%';
+      document.getElementById('kpi_test').textContent = test.toLocaleString();
+      document.getElementById('kpi_test_pct').textContent = total ? Math.round((test / total) * 100) + '%' : '0%';
+
+      renderBars('unitBars', byUnit, 10);
+      renderBars('projectBars', byProject, 8);
+      renderTable(filtered);
+    }
+
+    function renderBars(elId, mapObj, limit) {
+      const container = document.getElementById(elId);
+      const entries = Object.entries(mapObj).sort((a, b) => b[1] - a[1]).slice(0, limit);
+      if (entries.length === 0) {
+        container.innerHTML = '<div class="empty-state">本月尚無符合條件的紀錄</div>';
+        return;
+      }
+      const maxVal = entries[0][1] || 1;
+      container.innerHTML = entries.map(([name, val]) => {
+        const pct = Math.max(4, Math.round((val / maxVal) * 100));
+        return `
+          <div class="bar-item">
+            <div class="bar-meta">
+              <span>${escapeHtml(name)}</span>
+              <span>${val.toLocaleString()} 點</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable(rows) {
+      document.getElementById('tableCountBadge').textContent = `${rows.length} 筆`;
+      const tbody = document.getElementById('recordsBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">目前沒有符合篩選條件的紀錄</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td style="white-space:nowrap;color:var(--text-secondary);">${escapeHtml(r.date)}</td>
+          <td><span class="badge">${escapeHtml(r.unit)}</span></td>
+          <td style="font-weight:600;">${escapeHtml(r.project)}</td>
+          <td>
+            <div style="font-weight:600;">${escapeHtml(r.platform)}</div>
+            <div style="font-size:11px;color:var(--text-secondary);">${escapeHtml(r.model)}</div>
+          </td>
+          <td><span class="badge badge-lime">${escapeHtml(r.account)}</span></td>
+          <td style="color:var(--text-secondary);">${escapeHtml(r.purpose)}</td>
+          <td>${escapeHtml(r.user)}</td>
+          <td class="credits-cell">${r.credits.toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '寫入 Google 試算表中...';
+
+      const payload = {
+        date: document.getElementById('f_date').value,
+        user: document.getElementById('f_user').value,
+        unit: document.getElementById('f_unit').value,
+        account: document.getElementById('f_account').value,
+        project: document.getElementById('f_project').value,
+        platform: document.getElementById('f_platform').value,
+        model: document.getElementById('f_model').value,
+        purpose: document.getElementById('f_purpose').value,
+        genType: document.getElementById('f_genType').value,
+        credits: document.getElementById('f_credits').value,
+        outputCount: document.getElementById('f_outputCount').value,
+        note: document.getElementById('f_note').value
+      };
+
+      try {
+        const res = await apiPost('submitRecord', { payload });
+        allRecords = res.records || [];
+        allOptions = res.options || {};
+        if (payload.date) selectedMonth = payload.date.slice(0, 7);
+        buildMonthPills();
+        renderDashboard();
+        document.getElementById('f_project').value = '';
+        document.getElementById('f_credits').value = '';
+        document.getElementById('f_outputCount').value = '';
+        document.getElementById('f_note').value = '';
+        showToast('✓ 已成功登記並更新查詢報表！');
+      } catch (err) {
+        showToast('送出失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出並同步紀錄';
+      }
+    }
+
+    // Dropdown Options Modal
+    function openOptionsModal() {
+      const sel = document.getElementById('opt_category');
+      sel.innerHTML = '';
+      Object.keys(allOptions).forEach(k => {
+        const o = document.createElement('option');
+        o.value = k;
+        o.textContent = k;
+        sel.appendChild(o);
+      });
+      loadCategoryIntoEditor();
+      document.getElementById('optionsModal').classList.add('open');
+    }
+
+    function closeOptionsModal() {
+      document.getElementById('optionsModal').classList.remove('open');
+    }
+
+    function loadCategoryIntoEditor() {
+      const cat = document.getElementById('opt_category').value;
+      document.getElementById('opt_textarea').value = (allOptions[cat] || []).join('\n');
+    }
+
+    async function saveCategoryOptions() {
+      const cat = document.getElementById('opt_category').value;
+      const items = document.getElementById('opt_textarea').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const btn = document.getElementById('saveOptBtn');
+      btn.disabled = true;
+      btn.textContent = '儲存中...';
+
+      try {
+        const opts = await apiPost('saveDropdownCategory', { category: cat, items });
+        allOptions = opts;
+        populateSelects();
+        closeOptionsModal();
+        showToast(`✓ 已更新「${cat}」下拉清單`);
+      } catch (err) {
+        showToast('儲存失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '儲存清單';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
