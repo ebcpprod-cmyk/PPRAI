@@ -586,18 +586,28 @@
               </div>
 
               <div class="form-group">
-                <label>填表人 / 執行人員 <span class="req">*</span></label>
-                <input type="text" id="f_user" placeholder="例如：王小明" required />
+                <label>使用帳號 <span class="req">*</span></label>
+                <select id="f_account" required></select>
               </div>
 
               <div class="form-group">
-                <label>發單 / 需求單位 <span class="req">*</span></label>
+                <label>發單單位 <span class="req">*</span></label>
                 <select id="f_unit" required></select>
               </div>
 
               <div class="form-group">
-                <label>使用帳號 <span class="req">*</span></label>
-                <select id="f_account" required></select>
+                <label>發單人 <span class="req">*</span></label>
+                <input type="text" id="f_orderUser" placeholder="例如：製作人 / 窗口姓名" required />
+              </div>
+
+              <div class="form-group">
+                <label>執行單位 <span class="req">*</span></label>
+                <select id="f_execUnit" required></select>
+              </div>
+
+              <div class="form-group">
+                <label>執行人 <span class="req">*</span></label>
+                <input type="text" id="f_user" placeholder="登入後自動帶入" required />
               </div>
 
               <div class="form-group full">
@@ -748,14 +758,15 @@
               <thead>
                 <tr>
                   <th>日期</th>
-                  <th>發單單位</th>
+                  <th>發單單位 / 發單人</th>
                   <th>專案名稱</th>
                   <th>平台 / 模型</th>
                   <th>帳號</th>
                   <th>用途 / 生成類型</th>
-                  <th>填表人</th>
+                  <th>執行單位 / 執行人</th>
                   <th>產出 / 備註</th>
                   <th style="text-align:right;">點數</th>
+                  <th style="text-align:center;">操作</th>
                 </tr>
               </thead>
               <tbody id="recordsBody"></tbody>
@@ -933,6 +944,7 @@
           if (action === 'login') runner.gasLogin(bodyObj.username, bodyObj.password);
           else if (action === 'getData') runner.gasGetDashboard(sessionToken);
           else if (action === 'submitRecord') runner.gasSubmitRecord(sessionToken, bodyObj.payload);
+          else if (action === 'deleteRecord') runner.gasDeleteRecord(sessionToken, bodyObj.rowIndex, bodyObj.timestamp);
           else if (action === 'saveDropdownCategory') runner.gasSaveDropdown(sessionToken, bodyObj.category, bodyObj.items);
           else if (action === 'getUsers') runner.gasGetUsers(sessionToken);
           else if (action === 'saveUser') runner.gasSaveUser(sessionToken, bodyObj.user);
@@ -1023,7 +1035,7 @@
       const fillerInput = document.getElementById('f_user');
       if (!fillerInput.value) fillerInput.value = currentUser.name;
       if (currentUser.unit && (allOptions['需求單位'] || []).includes(currentUser.unit)) {
-        document.getElementById('f_unit').value = currentUser.unit;
+        document.getElementById('f_execUnit').value = currentUser.unit;
       }
     }
 
@@ -1073,6 +1085,7 @@
     function populateSelects() {
       const map = {
         'f_unit': '需求單位',
+        'f_execUnit': '需求單位',
         'f_account': '使用帳號',
         'f_platform': '使用平台',
         'f_model': '使用模型',
@@ -1279,17 +1292,28 @@
       renderTable(detailRows);
     }
 
+    function canDeleteRow(r) {
+      if (!currentUser) return false;
+      if (currentUser.role === 'admin') return true;
+      return r.createdBy ? r.createdBy === currentUser.username : (r.user && r.user === currentUser.name);
+    }
+
     function renderTable(rows) {
       document.getElementById('tableCountBadge').textContent = `${rows.length} 筆`;
       const tbody = document.getElementById('recordsBody');
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="empty-state">目前沒有符合篩選條件的紀錄</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="empty-state">目前沒有符合篩選條件的紀錄</td></tr>';
         return;
       }
-      tbody.innerHTML = rows.map(r => `
+      tbody.innerHTML = rows.map(r => {
+        const allowDel = canDeleteRow(r);
+        return `
         <tr>
           <td style="white-space:nowrap;color:var(--text-secondary);">${escapeHtml(r.date)}</td>
-          <td><span class="badge">${escapeHtml(r.unit)}</span></td>
+          <td>
+            <div><span class="badge">${escapeHtml(r.unit)}</span></div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(r.orderUser || '—')}</div>
+          </td>
           <td style="font-weight:600;">${escapeHtml(r.project)}</td>
           <td>
             <div style="font-weight:600;">${escapeHtml(r.platform)}</div>
@@ -1300,21 +1324,49 @@
             <div style="font-size:12px;">${escapeHtml(r.purpose)}</div>
             <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.genType)}</div>
           </td>
-          <td>${escapeHtml(r.user)}</td>
+          <td>
+            <div style="font-size:12px;">${escapeHtml(r.user)}</div>
+            <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.execUnit || '—')}</div>
+          </td>
           <td style="max-width:180px;color:var(--text-secondary);font-size:11px;">
             ${escapeHtml([r.outputCount, r.note].filter(Boolean).join(' · ') || '—')}
           </td>
           <td class="credits-cell">${r.credits.toLocaleString()}</td>
+          <td style="text-align:center;">
+            ${allowDel
+              ? `<button class="btn-ghost" style="padding:4px 8px;font-size:11px;color:var(--danger);" onclick="handleDeleteRecord(${r.rowIndex}, '${escapeAttr(r.timestamp)}', '${escapeAttr(r.project)}')">刪除</button>`
+              : '<span style="color:var(--text-muted);font-size:11px;">—</span>'}
+          </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    async function handleDeleteRecord(rowIndex, timestamp, project) {
+      if (!confirm(`確定要刪除「${project}」這筆紀錄嗎？（刪除後無法復原）`)) return;
+      try {
+        const res = await apiCall('deleteRecord', { rowIndex, timestamp });
+        if (!res.ok) {
+          if (res.authError) { forceBackToLogin(res.error); return; }
+          showToast('刪除失敗：' + res.error);
+          return;
+        }
+        allRecords = res.data.records || [];
+        allOptions = res.data.options || {};
+        buildMonthPills();
+        renderDashboard();
+        showToast('✓ 已成功刪除該筆紀錄');
+      } catch (err) {
+        showToast('刪除失敗：' + err.message);
+      }
     }
 
     function exportCsv() {
       if (currentDetailRows.length === 0) { showToast('目前沒有可匯出的資料'); return; }
-      const headers = ['日期', '發單單位', '專案名稱', '使用平台', '使用模型', '使用帳號', '用途分類', '生成類型', '填表人', '產出數量', '備註', '消耗點數'];
+      const headers = ['日期', '發單單位', '發單人', '執行單位', '執行人', '專案名稱', '使用平台', '使用模型', '使用帳號', '用途分類', '生成類型', '產出數量', '備註', '消耗點數'];
       const lines = [headers.join(',')];
       currentDetailRows.forEach(r => {
-        const vals = [r.date, r.unit, r.project, r.platform, r.model, r.account, r.purpose, r.genType, r.user, r.outputCount, r.note, r.credits]
+        const vals = [r.date, r.unit, r.orderUser, r.execUnit, r.user, r.project, r.platform, r.model, r.account, r.purpose, r.genType, r.outputCount, r.note, r.credits]
           .map(v => `"${String(v || '').replace(/"/g, '""')}"`);
         lines.push(vals.join(','));
       });
@@ -1336,7 +1388,9 @@
       const payload = {
         date: document.getElementById('f_date').value,
         user: document.getElementById('f_user').value,
+        execUnit: document.getElementById('f_execUnit').value,
         unit: document.getElementById('f_unit').value,
+        orderUser: document.getElementById('f_orderUser').value,
         account: document.getElementById('f_account').value,
         project: document.getElementById('f_project').value,
         platform: document.getElementById('f_platform').value,
