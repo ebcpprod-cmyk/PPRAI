@@ -900,7 +900,7 @@
             <input type="text" id="u_name" placeholder="例如：王小明" required />
           </div>
           <div class="form-group">
-            <label>預設單位</label>
+            <label>單位</label>
             <select id="u_unit"></select>
           </div>
           <div class="form-group">
@@ -922,6 +922,10 @@
           <button type="submit" id="saveUserBtn" class="btn-primary" style="width:auto; margin-top:0;">新增 / 更新帳號</button>
         </div>
       </form>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <input type="text" id="u_search" placeholder="搜尋帳號、姓名或單位..." oninput="filterUsersTable()" />
+      </div>
 
       <div class="table-wrap" style="max-height: 260px;">
         <table>
@@ -1576,16 +1580,27 @@
     }
     function closeUsersModal() { document.getElementById('usersModal').classList.remove('open'); }
 
+    let allUsersCache = [];
+
     async function refreshUsersTable() {
       const tbody = document.getElementById('usersTableBody');
       tbody.innerHTML = '<tr><td colspan="6" class="empty-state">載入中...</td></tr>';
       try {
         const res = await apiCall('getUsers', {});
         if (!res.ok) { showToast(res.error); return; }
-        renderUsersRows(res.users || []);
+        allUsersCache = res.users || [];
+        filterUsersTable();
       } catch (err) {
         showToast('讀取帳號失敗：' + err.message);
       }
+    }
+
+    function filterUsersTable() {
+      const kw = (document.getElementById('u_search').value || '').trim().toLowerCase();
+      const filtered = kw
+        ? allUsersCache.filter(u => `${u.username} ${u.name} ${u.unit}`.toLowerCase().includes(kw))
+        : allUsersCache;
+      renderUsersRows(filtered);
     }
 
     function renderUsersRows(users) {
@@ -1630,7 +1645,8 @@
           }
         });
         if (!res.ok) { showToast(res.error); return; }
-        renderUsersRows(res.users || []);
+        allUsersCache = res.users || [];
+        filterUsersTable();
         showToast('✓ 帳號已儲存');
       } catch (err) {
         showToast('儲存失敗：' + err.message);
@@ -1644,7 +1660,8 @@
       try {
         const res = await apiCall('deleteUser', { username });
         if (!res.ok) { showToast(res.error); return; }
-        renderUsersRows(res.users || []);
+        allUsersCache = res.users || [];
+        filterUsersTable();
         showToast(`✓ 已刪除帳號 ${username}`);
       } catch (err) {
         showToast('刪除失敗：' + err.message);
